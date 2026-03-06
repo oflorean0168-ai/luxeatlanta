@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Luxe Midtown Atlanta — Get in Touch</title>
+  <meta name="description" content="Contact Luxe Midtown Atlanta at 222 12th St NE. Reach our sales team for inquiries about available residences, pricing, and private showings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .contact-section { padding: 80px 0 100px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .contact-info h2 { font-family: var(--font-heading); font-size: clamp(1.8rem,3vw,2.4rem); margin-bottom: 14px; }
+    .contact-info p { color: var(--mid-gray); font-size: 0.95rem; line-height: 1.8; margin-bottom: 40px; }
+    .contact-card {
+      display: flex; gap: 18px; padding: 24px 0;
+      border-bottom: 1px solid var(--border); align-items: flex-start;
+    }
+    .contact-card:last-of-type { border-bottom: none; margin-bottom: 32px; }
+    .contact-card__icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(201,165,109,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-card__label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; font-weight: 600; }
+    .contact-card__value { font-size: 0.95rem; color: var(--charcoal); }
+    .contact-card__value a { color: var(--charcoal); transition: color var(--transition); }
+    .contact-card__value a:hover { color: var(--gold); }
+    .contact-form-wrap { background: var(--white); padding: 48px 40px; border-radius: 2px; box-shadow: var(--shadow-lg); }
+    .contact-form-wrap h2 { font-family: var(--font-heading); font-size: 1.6rem; margin-bottom: 8px; }
+    .contact-form-wrap p { font-size: 0.88rem; color: var(--mid-gray); margin-bottom: 32px; }
+    .map-section { background: var(--charcoal); padding: 0; }
+    .map-embed {
+      width: 100%; height: 420px;
+      background: linear-gradient(135deg, #0a2e0a 0%, #1a3060 50%, #0f3460 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.25); font-family: var(--font-heading); font-size: 1rem; letter-spacing: 0.1em;
+      flex-direction: column; gap: 10px;
+    }
+    .map-embed iframe { width:100%; height:100%; border:none; }
+    .hours-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 48px; }
+    .hours-card { padding: 28px; border: 1px solid var(--border); border-radius: 2px; text-align: center; }
+    .hours-card__day { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .hours-card__time { font-family: var(--font-heading); font-size: 1rem; margin-bottom: 4px; }
+    .hours-card__note { font-size: 0.78rem; color: var(--mid-gray); }
+    @media (max-width:900px) { .contact-grid { grid-template-columns:1fr; } .hours-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:600px) { .contact-form-wrap { padding:28px 20px; } .hours-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><span class="nav__logo-main">Luxe Midtown</span><span class="nav__logo-sub">Atlanta, Georgia</span></a>
+    <ul class="nav__links" role="list">
+      <li><a href="residences.html">Residences</a></li>
+      <li><a href="floor-plans.html">Floor Plans</a></li>
+      <li><a href="amenities.html">Amenities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="neighborhood.html">Neighborhood</a></li>
+      <li><a href="availability.html">Availability</a></li>
+      <li><a href="schedule-tour.html" class="nav__cta">Book Tour</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile" aria-label="Mobile navigation">
+  <button class="nav__mobile-close">&times;</button>
+  <a href="index.html">Home</a><a href="residences.html">Residences</a><a href="floor-plans.html">Floor Plans</a><a href="amenities.html">Amenities</a><a href="gallery.html">Gallery</a><a href="neighborhood.html">Neighborhood</a><a href="availability.html">Availability</a><a href="contact.html">Contact</a><a href="schedule-tour.html" style="color:var(--gold)">Book a Tour</a>
+</nav>
+
+<section class="page-hero" style="height:340px;">
+  <div class="page-hero__bg" style="background:linear-gradient(145deg,#1a1a2e 0%,#2a1a0e 100%);filter:none;"></div>
+  <div style="position:absolute;inset:0;background:rgba(26,26,26,0.72);z-index:1;"></div>
+  <div class="page-hero__content" style="padding-top:80px;">
+    <p class="page-hero__eyebrow">Get in Touch</p>
+    <h1>Contact Us</h1>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Info -->
+      <div data-reveal="left">
+        <span class="section__eyebrow">Luxe Midtown Atlanta</span>
+        <h2>We'd Love to Hear From You</h2>
+        <div class="divider"></div>
+        <p>Whether you're ready to schedule a private tour, have questions about available residences, or want to learn more about living at Luxe Midtown, our team is here to assist.</p>
+
+        <div class="contact-card">
+          <div class="contact-card__icon" aria-hidden="true">📍</div>
+          <div>
+            <p class="contact-card__label">Address</p>
+            <address class="contact-card__value" style="font-style:normal;">222 12th St NE<br>Atlanta, GA 30309</address>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card__icon" aria-hidden="true">📞</div>
+          <div>
+            <p class="contact-card__label">Phone</p>
+            <p class="contact-card__value"><a href="tel:+14045550100">(404) 555-0100</a></p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card__icon" aria-hidden="true">✉️</div>
+          <div>
+            <p class="contact-card__label">Email</p>
+            <p class="contact-card__value">
+              <a href="mailto:info@luxemidtownatl.com">info@luxemidtownatl.com</a><br>
+              <a href="mailto:tours@luxemidtownatl.com">tours@luxemidtownatl.com</a>
+            </p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card__icon" aria-hidden="true">🕐</div>
+          <div>
+            <p class="contact-card__label">Sales Office Hours</p>
+            <p class="contact-card__value">
+              Mon – Fri: 9:00 AM – 6:00 PM<br>
+              Sat – Sun: 10:00 AM – 5:00 PM
+            </p>
+          </div>
+        </div>
+
+        <a href="schedule-tour.html" class="btn btn--gold">Schedule a Private Tour</a>
+
+        <!-- Hours Grid -->
+        <div class="hours-grid" style="margin-top:40px;">
+          <div class="hours-card">
+            <p class="hours-card__day">Weekdays</p>
+            <p class="hours-card__time">9am – 6pm</p>
+            <p class="hours-card__note">Mon – Fri</p>
+          </div>
+          <div class="hours-card">
+            <p class="hours-card__day">Saturday</p>
+            <p class="hours-card__time">10am – 5pm</p>
+            <p class="hours-card__note">By appointment</p>
+          </div>
+          <div class="hours-card">
+            <p class="hours-card__day">Sunday</p>
+            <p class="hours-card__time">10am – 4pm</p>
+            <p class="hours-card__note">By appointment</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-wrap" data-reveal="right">
+        <h2>Send a Message</h2>
+        <p>Fill out the form below and a member of our team will respond within one business day.</p>
+        <form id="contact-form" novalidate aria-label="Contact form">
+          <div class="form-group">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" name="name" class="form-control" placeholder="Jane Smith" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email Address</label>
+            <input type="email" id="c-email" name="email" class="form-control" placeholder="jane@email.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="c-phone">Phone Number</label>
+            <input type="tel" id="c-phone" name="phone" class="form-control" placeholder="(404) 555-0100" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject</label>
+            <select id="c-subject" name="subject" class="form-control">
+              <option value="">Select a topic...</option>
+              <option value="tour">Schedule a Tour</option>
+              <option value="pricing">Pricing Inquiry</option>
+              <option value="availability">Availability Question</option>
+              <option value="floorplan">Floor Plan Request</option>
+              <option value="other">General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" class="form-control" placeholder="How can we help you?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--gold" style="width:100%;justify-content:center;padding:18px;">Send Message</button>
+          <p style="font-size:0.75rem;color:var(--mid-gray);text-align:center;margin-top:12px;">We typically respond within one business day.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section class="map-section" aria-label="Building location map">
+  <div class="map-embed" role="img" aria-label="Map of 222 12th Street NE, Atlanta GA 30309 — Luxe Midtown location">
+    <!-- Uncomment and add embed URL from Google Maps -->
+    <!--
+    <iframe
+      src="https://www.google.com/maps/embed?pb=..."
+      allowfullscreen
+      loading="lazy"
+      title="Luxe Midtown Location Map"
+    ></iframe>
+    -->
+    <span style="font-size:3rem;" aria-hidden="true">📍</span>
+    <span>222 12th St NE, Atlanta, GA 30309</span>
+    <span style="font-size:0.75rem;color:rgba(255,255,255,0.2);">Google Maps embed goes here</span>
+  </div>
+</section>
+
+<div class="gold-bar">
+  <p class="gold-bar__text">"Luxe Midtown — Atlanta's most coveted address, steps from Piedmont Park."</p>
+  <a href="schedule-tour.html" class="btn btn--dark">Book Your Private Tour</a>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><p class="footer__brand-name">Luxe Midtown</p><p class="footer__brand-sub">Atlanta, Georgia</p><p class="footer__desc">Boutique luxury condominiums steps from Piedmont Park.</p><address class="footer__address" style="font-style:normal;">222 12th St NE, Atlanta, GA 30309<br><a href="tel:+14045550100" style="color:var(--gold);">(404) 555-0100</a></address></div>
+      <div><p class="footer__col-title">Explore</p><ul class="footer__links"><li><a href="residences.html">Residences</a></li><li><a href="floor-plans.html">Floor Plans</a></li><li><a href="amenities.html">Amenities</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><p class="footer__col-title">Building</p><ul class="footer__links"><li><a href="neighborhood.html">Neighborhood</a></li><li><a href="availability.html">Availability</a></li><li><a href="schedule-tour.html">Schedule Tour</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="footer__col-title">Contact</p><ul class="footer__links"><li><a href="schedule-tour.html">Book a Showing</a></li><li><a href="contact.html">General Inquiries</a></li></ul><div style="margin-top:20px;"><a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:12px 22px;">Book Private Tour</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2025 Luxe Midtown Atlanta. All rights reserved. Site by eXcellence &amp; eXecution.</p><div class="footer__bottom-links"><a href="#">Privacy</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

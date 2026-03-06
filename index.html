@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxe Midtown Atlanta | Luxury Condominiums Near Piedmont Park</title>
+  <meta name="description" content="Luxe Midtown offers boutique luxury condominiums in the heart of Atlanta, steps from Piedmont Park. 117 residences, 22 stories of elevated living at 222 12th St NE." />
+  <meta name="keywords" content="Luxe Midtown Atlanta condos, 222 12th St NE condos, Midtown Atlanta luxury condos, condos near Piedmont Park" />
+  <link rel="canonical" href="https://luxemidtownatl.com/" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Luxe Midtown Atlanta | Luxury Condominiums" />
+  <meta property="og:description" content="Boutique luxury condominiums steps from Piedmont Park in Midtown Atlanta." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- HERO ---- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero__video {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero__bg-fallback {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+      z-index: 0;
+    }
+    /* Subtle animated gradient overlay for when no video is present */
+    .hero__bg-pattern {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(201,165,109,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.04) 0%, transparent 50%);
+      z-index: 1;
+    }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26,26,26,0.35) 0%,
+        rgba(26,26,26,0.50) 60%,
+        rgba(26,26,26,0.75) 100%
+      );
+      z-index: 2;
+    }
+    .hero__content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      color: var(--white);
+      padding: 0 24px;
+      max-width: 900px;
+    }
+    .hero__eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      display: block;
+    }
+    .hero__title {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 500;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+    .hero__title span { display: block; }
+    .hero__subtitle-line {
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+    }
+    .hero__desc {
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      color: rgba(255,255,255,0.8);
+      max-width: 580px;
+      margin: 0 auto 42px;
+      line-height: 1.8;
+    }
+    .hero__btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero__scroll {
+      position: absolute;
+      bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .hero__scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(201,165,109,0.7), transparent);
+      animation: scrollLine 2s ease infinite;
+    }
+    @keyframes scrollLine { 0%,100%{opacity:1;transform:scaleY(1)} 50%{opacity:0.4;transform:scaleY(0.5)} }
+
+    /* ---- LIFESTYLE SECTION ---- */
+    .lifestyle { padding: 120px 0; }
+    .lifestyle__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .lifestyle__img-wrap {
+      position: relative;
+    }
+    .lifestyle__img {
+      width: 100%; height: 560px;
+      object-fit: cover;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #2a2a2a 0%, #1a1a2e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.15);
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+    }
+    .lifestyle__img-badge {
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 140px; height: 140px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--charcoal);
+    }
+    .lifestyle__img-badge-num {
+      font-family: var(--font-heading);
+      font-size: 2.4rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .lifestyle__img-badge-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; }
+    .lifestyle__icons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .lifestyle__icon-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .lifestyle__icon-dot {
+      width: 40px; height: 40px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(201,165,109,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .lifestyle__icon-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 3px; }
+    .lifestyle__icon-text { font-size: 0.8rem; color: var(--mid-gray); }
+
+    /* ---- AMENITIES PREVIEW ---- */
+    .amenities-preview { padding: 100px 0; background: var(--soft-gray); }
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .amenity-card {
+      background: var(--white);
+      padding: 40px 32px;
+      border-radius: 2px;
+      transition: transform var(--transition), box-shadow var(--transition);
+      border-bottom: 3px solid transparent;
+    }
+    .amenity-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-bottom-color: var(--gold);
+    }
+    .amenity-card__icon { font-size: 2rem; margin-bottom: 16px; }
+    .amenity-card__title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    .amenity-card__text { font-size: 0.88rem; color: var(--mid-gray); line-height: 1.7; }
+
+    /* ---- RESIDENCES TEASER ---- */
+    .residences-teaser { padding: 100px 0; }
+    .residences-teaser__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .spec-list { margin: 32px 0; }
+    .spec-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .spec-list li::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .residences-img-stack {
+      position: relative;
+      height: 520px;
+    }
+    .residences-img-stack__main {
+      position: absolute;
+      top: 0; left: 0;
+      width: 80%; height: 75%;
+      object-fit: cover;
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d2d2d 100%);
+      border-radius: 2px;
+    }
+    .residences-img-stack__secondary {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 55%; height: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, #C9A56D 0%, #A8874A 100%);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .residences-img-stack__label {
+      color: var(--charcoal);
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* ---- NEIGHBORHOOD TEASER ---- */
+    .neighborhood-teaser { padding: 100px 0; background: var(--charcoal); color: var(--white); }
+    .neighborhood-teaser .section__eyebrow { color: var(--gold); }
+    .neighborhood-teaser .section__subtitle { color: rgba(255,255,255,0.65); }
+    .neighborhood-teaser .divider { background: var(--gold); }
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 60px;
+    }
+    .place-card {
+      padding: 28px 22px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 2px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .place-card:hover { border-color: var(--gold); background: rgba(201,165,109,0.06); }
+    .place-card__icon { font-size: 1.6rem; margin-bottom: 12px; }
+    .place-card__name { font-family: var(--font-heading); font-size: 1rem; margin-bottom: 6px; }
+    .place-card__dist { font-size: 0.8rem; color: var(--gold); }
+
+    /* ---- CTA SECTION ---- */
+    .cta-section {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--charcoal) 0%, #2d2020 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,165,109,0.12) 0%, transparent 70%);
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -40%; right: -10%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,165,109,0.08) 0%, transparent 70%);
+    }
+    .cta-section > * { position: relative; z-index: 1; }
+    .cta-section h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+    }
+    .cta-section .btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ---- STATS ---- */
+    .stats-section { background: var(--white); padding: 0; }
+
+    @media (max-width: 900px) {
+      .lifestyle__grid { grid-template-columns: 1fr; }
+      .lifestyle__img-badge { right: 10px; bottom: -20px; width: 110px; height: 110px; }
+      .lifestyle__img-badge-num { font-size: 1.8rem; }
+      .residences-teaser__grid { grid-template-columns: 1fr; }
+      .amenities-grid { grid-template-columns: 1fr 1fr; }
+      .places-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .amenities-grid { grid-template-columns: 1fr; }
+      .places-grid { grid-template-columns: 1fr; }
+      .lifestyle__icons { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== NAVIGATION ====== -->
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo" aria-label="Luxe Midtown Home">
+      <span class="nav__logo-main">Luxe Midtown</span>
+      <span class="nav__logo-sub">Atlanta, Georgia</span>
+    </a>
+    <ul class="nav__links" role="list">
+      <li><a href="residences.html">Residences</a></li>
+      <li><a href="floor-plans.html">Floor Plans</a></li>
+      <li><a href="amenities.html">Amenities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="neighborhood.html">Neighborhood</a></li>
+      <li><a href="availability.html">Availability</a></li>
+      <li><a href="schedule-tour.html" class="nav__cta">Book Tour</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<nav class="nav__mobile" aria-label="Mobile navigation">
+  <button class="nav__mobile-close" aria-label="Close menu">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="residences.html">Residences</a>
+  <a href="floor-plans.html">Floor Plans</a>
+  <a href="amenities.html">Amenities</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="neighborhood.html">Neighborhood</a>
+  <a href="availability.html">Availability</a>
+  <a href="contact.html">Contact</a>
+  <a href="schedule-tour.html" style="color:var(--gold)">Book a Tour</a>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero" aria-label="Hero">
+  <div class="hero__bg-fallback" role="presentation"></div>
+  <div class="hero__bg-pattern" role="presentation"></div>
+  <!-- If you have a video, uncomment:
+  <video class="hero__video" autoplay muted loop playsinline>
+    <source src="video/hero.mp4" type="video/mp4" />
+  </video>
+  -->
+  <div class="hero__overlay" role="presentation"></div>
+  <div class="hero__content">
+    <span class="hero__eyebrow">222 12th Street NE &bull; Atlanta, Georgia</span>
+    <h1 class="hero__title">
+      <span>Luxe</span>
+      <span>Midtown</span>
+    </h1>
+    <p class="hero__subtitle-line">Elevated Living Beside Piedmont Park</p>
+    <p class="hero__desc">A boutique 22-story condominium offering luxury residences with panoramic views of Atlanta's skyline and Piedmont Park.</p>
+    <div class="hero__btns">
+      <a href="residences.html" class="btn btn--gold">View Residences</a>
+      <a href="schedule-tour.html" class="btn btn--outline">Schedule a Tour</a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true">
+    <div class="hero__scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ====== STATS ROW ====== -->
+<section class="stats-section section">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-number" data-count="22">22</span>
+        <span class="stat-label">Stories</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="117">117</span>
+        <span class="stat-label">Residences</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="2900">2,900</span>
+        <span class="stat-label">Max Sq Ft</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="200">200+</span>
+        <span class="stat-label">Nearby Restaurants</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="24">24</span>
+        <span class="stat-label">Hr Concierge</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== LIFESTYLE ====== -->
+<section class="lifestyle" aria-labelledby="lifestyle-heading">
+  <div class="container">
+    <div class="lifestyle__grid">
+      <div class="lifestyle__img-wrap" data-reveal="left">
+        <div class="lifestyle__img" role="img" aria-label="Piedmont Park and Midtown skyline view">
+          Piedmont Park View
+        </div>
+        <div class="lifestyle__img-badge" aria-hidden="true">
+          <span class="lifestyle__img-badge-num">&#x23;</span>
+          <span class="lifestyle__img-badge-label">Midtown<br>Atlanta</span>
+        </div>
+      </div>
+      <div data-reveal="right">
+        <span class="section__eyebrow">The Luxe Lifestyle</span>
+        <h2 class="section__title" id="lifestyle-heading">Where Midtown Meets Tranquility</h2>
+        <div class="divider"></div>
+        <p class="section__subtitle">Located at 222 12th Street NE, Luxe Midtown offers a rare balance between the energy of Midtown Atlanta and the serenity of Piedmont Park. Residents enjoy immediate access to Atlanta's most vibrant restaurants, cultural destinations, and green space — all within walking distance.</p>
+        <div class="lifestyle__icons">
+          <div class="lifestyle__icon-item">
+            <div class="lifestyle__icon-dot" aria-hidden="true">🍽️</div>
+            <div>
+              <p class="lifestyle__icon-title">200+ Restaurants Nearby</p>
+              <p class="lifestyle__icon-text">World-class dining at your doorstep</p>
+            </div>
+          </div>
+          <div class="lifestyle__icon-item">
+            <div class="lifestyle__icon-dot" aria-hidden="true">🌳</div>
+            <div>
+              <p class="lifestyle__icon-title">Steps from Piedmont Park</p>
+              <p class="lifestyle__icon-text">189 acres of Atlanta's premier green space</p>
+            </div>
+          </div>
+          <div class="lifestyle__icon-item">
+            <div class="lifestyle__icon-dot" aria-hidden="true">🚶</div>
+            <div>
+              <p class="lifestyle__icon-title">Walkable Midtown Lifestyle</p>
+              <p class="lifestyle__icon-text">High Walk Score neighborhood</p>
+            </div>
+          </div>
+          <div class="lifestyle__icon-item">
+            <div class="lifestyle__icon-dot" aria-hidden="true">🏛️</div>
+            <div>
+              <p class="lifestyle__icon-title">Boutique Luxury Building</p>
+              <p class="lifestyle__icon-text">117 residences, refined & private</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:36px;">
+          <a href="neighborhood.html" class="btn btn--outline-gold">Explore the Neighborhood</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== AMENITIES PREVIEW ====== -->
+<section class="amenities-preview" aria-labelledby="amenities-heading">
+  <div class="container">
+    <div class="section__header section__header--center" data-reveal>
+      <span class="section__eyebrow">Building Amenities</span>
+      <h2 class="section__title" id="amenities-heading">Amenities Designed for Everyday Luxury</h2>
+      <div class="divider divider--center"></div>
+      <p class="section__subtitle">Every detail of Luxe Midtown was curated for residents who expect the finest in daily living.</p>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity-card" data-reveal>
+        <div class="amenity-card__icon" aria-hidden="true">🛎️</div>
+        <h3 class="amenity-card__title">24-Hour Concierge</h3>
+        <p class="amenity-card__text">Personalized service ensuring security, convenience, and seamless daily living around the clock.</p>
+      </div>
+      <div class="amenity-card" data-reveal>
+        <div class="amenity-card__icon" aria-hidden="true">🏊</div>
+        <h3 class="amenity-card__title">Resort-Style Pool</h3>
+        <p class="amenity-card__text">Relax poolside with sweeping skyline views overlooking Piedmont Park.</p>
+      </div>
+      <div class="amenity-card" data-reveal>
+        <div class="amenity-card__icon" aria-hidden="true">💪</div>
+        <h3 class="amenity-card__title">Fitness &amp; Wellness Center</h3>
+        <p class="amenity-card__text">Fully equipped gym with sauna and locker rooms for your complete wellness routine.</p>
+      </div>
+      <div class="amenity-card" data-reveal>
+        <div class="amenity-card__icon" aria-hidden="true">🥂</div>
+        <h3 class="amenity-card__title">Resident Club Room</h3>
+        <p class="amenity-card__text">Elegant lounge and entertaining space perfect for private gatherings and social events.</p>
+      </div>
+      <div class="amenity-card" data-reveal>
+        <div class="amenity-card__icon" aria-hidden="true">💼</div>
+        <h3 class="amenity-card__title">Business Center</h3>
+        <p class="amenity-card__text">Quiet, professional workspaces designed for today's remote and hybrid professionals.</p>
+      </div>
+      <div class="amenity-card" data-reveal>
+        <div class="amenity-card__icon" aria-hidden="true">🐾</div>
+        <h3 class="amenity-card__title">Pet Friendly</h3>
+        <p class="amenity-card__text">Dedicated dog walk area and a building designed to welcome your four-legged family members.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="amenities.html" class="btn btn--dark">View All Amenities</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== RESIDENCES TEASER ====== -->
+<section class="residences-teaser" aria-labelledby="residences-heading">
+  <div class="container">
+    <div class="residences-teaser__grid">
+      <div data-reveal="left">
+        <span class="section__eyebrow">The Residences</span>
+        <h2 class="section__title" id="residences-heading">Sophisticated Living Spaces</h2>
+        <div class="divider"></div>
+        <p class="section__subtitle">From intimate one-bedroom retreats to expansive three-bedroom estates, each Luxe Midtown residence is finished with the finest materials and designed to capture the best of Midtown's views.</p>
+        <ul class="spec-list" aria-label="Residence features">
+          <li>1–3 bedroom residences, 900–2,900 square feet</li>
+          <li>Floor-to-ceiling windows with panoramic views</li>
+          <li>Private balconies overlooking park or skyline</li>
+          <li>Granite or quartz countertops throughout</li>
+          <li>Bosch stainless steel appliances</li>
+          <li>10–12 foot ceilings</li>
+          <li>Spa-style bathrooms with double vanities</li>
+        </ul>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="residences.html" class="btn btn--gold">Explore Residences</a>
+          <a href="floor-plans.html" class="btn btn--outline-gold">View Floor Plans</a>
+        </div>
+      </div>
+      <div class="residences-img-stack" data-reveal="right" aria-hidden="true">
+        <div class="residences-img-stack__main" role="img" aria-label="Luxury kitchen interior"></div>
+        <div class="residences-img-stack__secondary">
+          <p class="residences-img-stack__label">Panoramic<br>Skyline Views</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== NEIGHBORHOOD TEASER ====== -->
+<section class="neighborhood-teaser" aria-labelledby="neighborhood-heading">
+  <div class="container">
+    <div class="section__header" data-reveal>
+      <span class="section__eyebrow">The Neighborhood</span>
+      <h2 class="section__title" id="neighborhood-heading">The Best of Midtown at Your Doorstep</h2>
+      <div class="divider"></div>
+      <p class="section__subtitle">Luxe Midtown sits in the center of Atlanta's most walkable neighborhood, with access to restaurants, shopping, arts, and nightlife within minutes.</p>
+    </div>
+    <div class="places-grid">
+      <div class="place-card" data-reveal>
+        <div class="place-card__icon" aria-hidden="true">🌳</div>
+        <p class="place-card__name">Piedmont Park</p>
+        <p class="place-card__dist">Steps Away</p>
+      </div>
+      <div class="place-card" data-reveal>
+        <div class="place-card__icon" aria-hidden="true">🛍️</div>
+        <p class="place-card__name">Colony Square</p>
+        <p class="place-card__dist">5 min walk</p>
+      </div>
+      <div class="place-card" data-reveal>
+        <div class="place-card__icon" aria-hidden="true">🚇</div>
+        <p class="place-card__name">MARTA Midtown Station</p>
+        <p class="place-card__dist">8 min walk</p>
+      </div>
+      <div class="place-card" data-reveal>
+        <div class="place-card__icon" aria-hidden="true">🎨</div>
+        <p class="place-card__name">High Museum of Art</p>
+        <p class="place-card__dist">10 min walk</p>
+      </div>
+    </div>
+    <div style="margin-top:48px;">
+      <a href="neighborhood.html" class="btn btn--outline">Explore Neighborhood</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section class="cta-section" aria-labelledby="cta-heading">
+  <div class="container">
+    <span class="section__eyebrow" style="display:block;text-align:center;margin-bottom:16px;">Private Showings Available</span>
+    <h2 id="cta-heading">Experience Luxe Midtown in Person</h2>
+    <p>Schedule a private tour and discover why this is Atlanta's most coveted address.</p>
+    <div class="btns">
+      <a href="schedule-tour.html" class="btn btn--gold">Schedule Private Showing</a>
+      <a href="availability.html" class="btn btn--outline">View Availability &amp; Pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand-name">Luxe Midtown</p>
+        <p class="footer__brand-sub">Atlanta, Georgia</p>
+        <p class="footer__desc">A boutique 22-story luxury condominium offering elevated living steps from Piedmont Park in the heart of Midtown Atlanta.</p>
+        <address class="footer__address" style="font-style:normal;">
+          222 12th St NE<br>
+          Atlanta, GA 30309<br>
+          <a href="tel:+14045550100" style="color:var(--gold);">(404) 555-0100</a>
+        </address>
+      </div>
+      <div>
+        <p class="footer__col-title">Explore</p>
+        <ul class="footer__links">
+          <li><a href="residences.html">Residences</a></li>
+          <li><a href="floor-plans.html">Floor Plans</a></li>
+          <li><a href="amenities.html">Amenities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Building</p>
+        <ul class="footer__links">
+          <li><a href="neighborhood.html">Neighborhood</a></li>
+          <li><a href="availability.html">Availability</a></li>
+          <li><a href="schedule-tour.html">Schedule Tour</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Contact</p>
+        <ul class="footer__links">
+          <li><a href="schedule-tour.html">Book a Showing</a></li>
+          <li><a href="contact.html">General Inquiries</a></li>
+          <li><a href="availability.html">Request Pricing</a></li>
+        </ul>
+        <div style="margin-top:24px;">
+          <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:12px 22px;">Book Private Tour</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2025 Luxe Midtown Atlanta. All rights reserved. Site by eXcellence &amp; eXecution.</p>
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky Tour CTA -->
+<div class="sticky-cta" role="complementary" aria-label="Quick tour booking">
+  <div class="sticky-cta__text">
+    <strong>Luxe Midtown Atlanta</strong> — Private showings available now
+  </div>
+  <div class="sticky-cta__actions">
+    <a href="schedule-tour.html" class="btn btn--gold" style="padding:10px 24px;font-size:0.75rem;">Schedule a Tour</a>
+    <a href="availability.html" class="btn btn--outline" style="padding:10px 24px;font-size:0.75rem;">View Pricing</a>
+    <button class="sticky-cta__close" aria-label="Dismiss">&times;</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Residences | Luxe Midtown Atlanta Luxury Condominiums</title>
+  <meta name="description" content="Explore Luxe Midtown's sophisticated 1–3 bedroom residences, 900–2,900 sq ft, featuring floor-to-ceiling windows, private balconies, and premium finishes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .res-intro { padding: 90px 0; }
+    .res-intro__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .res-hero-img {
+      height: 520px;
+      background: linear-gradient(145deg, #1a1a2e 0%, #2d2d2d 100%);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.12); font-family: var(--font-heading); font-size: 1.1rem; letter-spacing: 0.1em;
+    }
+    .finishes-section { background: var(--soft-gray); padding: 90px 0; }
+    .finishes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+    .finish-card { background: var(--white); padding: 36px 28px; border-radius: 2px; }
+    .finish-card__icon { font-size: 1.8rem; margin-bottom: 14px; }
+    .finish-card__title { font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 8px; }
+    .finish-card__text { font-size: 0.88rem; color: var(--mid-gray); line-height: 1.7; }
+    .unit-types { padding: 90px 0; }
+    .unit-types__tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 52px; }
+    .unit-tab {
+      padding: 14px 36px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 600; color: var(--mid-gray); border-bottom: 2px solid transparent;
+      margin-bottom: -2px; transition: var(--transition); cursor: pointer; background: none; border-top: none; border-left: none; border-right: none; font-family: var(--font-body);
+    }
+    .unit-tab.active, .unit-tab:hover { color: var(--charcoal); border-bottom-color: var(--gold); }
+    .unit-types__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+    .unit-card { background: var(--soft-gray); border-radius: 2px; overflow: hidden; transition: transform var(--transition), box-shadow var(--transition); }
+    .unit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .unit-card__img {
+      height: 220px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #2a2a3e 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.15); font-family: var(--font-heading);
+    }
+    .unit-card__body { padding: 28px; }
+    .unit-card__type { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .unit-card__name { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 14px; }
+    .unit-card__specs { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+    .unit-spec { font-size: 0.82rem; color: var(--mid-gray); }
+    .unit-spec strong { display: block; color: var(--charcoal); font-weight: 600; font-size: 0.92rem; }
+    .unit-card__features { margin: 0 0 22px; }
+    .unit-card__features li {
+      font-size: 0.82rem; color: var(--mid-gray); padding: 5px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .unit-card__features li::before { content: '✓'; color: var(--gold); font-weight: 700; }
+    .gallery-strip { padding: 80px 0; background: var(--charcoal); }
+    .gallery-strip h2 { font-family: var(--font-heading); font-size: clamp(1.8rem,3vw,2.4rem); color: var(--white); text-align: center; margin-bottom: 48px; }
+    .strip-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    .strip-item {
+      height: 200px; border-radius: 2px;
+      background: linear-gradient(135deg, #2d2d2d 0%, #1a1a2e 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.12); font-size: 0.8rem; letter-spacing: 0.1em; font-family: var(--font-heading);
+      cursor: zoom-in; transition: opacity var(--transition);
+    }
+    .strip-item:hover { opacity: 0.85; }
+    @media (max-width:900px) {
+      .res-intro__grid { grid-template-columns:1fr; }
+      .finishes-grid { grid-template-columns:1fr 1fr; }
+      .unit-types__grid { grid-template-columns:1fr 1fr; }
+      .strip-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:600px) {
+      .finishes-grid { grid-template-columns:1fr; }
+      .unit-types__grid { grid-template-columns:1fr; }
+      .strip-grid { grid-template-columns:1fr 1fr; }
+      .unit-types__tabs { flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-main">Luxe Midtown</span>
+      <span class="nav__logo-sub">Atlanta, Georgia</span>
+    </a>
+    <ul class="nav__links" role="list">
+      <li><a href="residences.html">Residences</a></li>
+      <li><a href="floor-plans.html">Floor Plans</a></li>
+      <li><a href="amenities.html">Amenities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="neighborhood.html">Neighborhood</a></li>
+      <li><a href="availability.html">Availability</a></li>
+      <li><a href="schedule-tour.html" class="nav__cta">Book Tour</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile" aria-label="Mobile navigation">
+  <button class="nav__mobile-close">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="residences.html">Residences</a>
+  <a href="floor-plans.html">Floor Plans</a>
+  <a href="amenities.html">Amenities</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="neighborhood.html">Neighborhood</a>
+  <a href="availability.html">Availability</a>
+  <a href="contact.html">Contact</a>
+  <a href="schedule-tour.html" style="color:var(--gold)">Book a Tour</a>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero" style="margin-top:0;padding-top:0;">
+  <div class="page-hero__bg" style="background:linear-gradient(135deg,#1a1a2e 0%,#2d2d2d 100%);filter:none;"></div>
+  <div style="position:absolute;inset:0;background:var(--overlay-darker);z-index:1;"></div>
+  <div class="page-hero__content" style="padding-top:80px;">
+    <p class="page-hero__eyebrow">Luxe Midtown</p>
+    <h1>The Residences</h1>
+  </div>
+</section>
+
+<!-- Intro -->
+<section class="res-intro">
+  <div class="container">
+    <div class="res-intro__grid">
+      <div data-reveal="left">
+        <span class="section__eyebrow">Sophisticated Living</span>
+        <h2 class="section__title">Refined Residences with Panoramic Views</h2>
+        <div class="divider"></div>
+        <p class="section__subtitle" style="margin-bottom:24px;">Each of Luxe Midtown's 117 residences is a masterfully designed retreat that balances modern luxury with timeless elegance. From intimate one-bedroom suites to expansive three-bedroom estates, every home is crafted to capture the beauty of Midtown Atlanta.</p>
+        <p style="font-size:0.9rem;color:var(--mid-gray);line-height:1.8;margin-bottom:32px;">Floor-to-ceiling windows frame sweeping views of Piedmont Park and the Atlanta skyline, while premium finishes throughout ensure that every detail exceeds expectations.</p>
+        <a href="floor-plans.html" class="btn btn--gold">View Floor Plans</a>
+      </div>
+      <div class="res-hero-img" data-reveal="right" role="img" aria-label="Luxury residence interior">Luxury Interior</div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div style="background:var(--soft-gray);">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-item"><span class="stat-number">1–3</span><span class="stat-label">Bedrooms</span></div>
+      <div class="stat-item"><span class="stat-number">900</span><span class="stat-label">Min Sq Ft</span></div>
+      <div class="stat-item"><span class="stat-number">2,900</span><span class="stat-label">Max Sq Ft</span></div>
+      <div class="stat-item"><span class="stat-number">10–12</span><span class="stat-label">Ft Ceilings</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Finishes -->
+<section class="finishes-section" aria-labelledby="finishes-heading">
+  <div class="container">
+    <div class="section__header section__header--center" data-reveal>
+      <span class="section__eyebrow">Interior Finishes</span>
+      <h2 class="section__title" id="finishes-heading">Premium Craftsmanship Throughout</h2>
+      <div class="divider divider--center"></div>
+    </div>
+    <div class="finishes-grid">
+      <div class="finish-card" data-reveal>
+        <div class="finish-card__icon" aria-hidden="true">🪟</div>
+        <h3 class="finish-card__title">Floor-to-Ceiling Windows</h3>
+        <p class="finish-card__text">Expansive glass walls flood every residence with natural light and frame stunning views of the park and skyline.</p>
+      </div>
+      <div class="finish-card" data-reveal>
+        <div class="finish-card__icon" aria-hidden="true">🍳</div>
+        <h3 class="finish-card__title">Gourmet Kitchens</h3>
+        <p class="finish-card__text">Bosch stainless steel appliances, granite or quartz countertops, and custom cabinetry in every kitchen.</p>
+      </div>
+      <div class="finish-card" data-reveal>
+        <div class="finish-card__icon" aria-hidden="true">🛁</div>
+        <h3 class="finish-card__title">Spa-Style Bathrooms</h3>
+        <p class="finish-card__text">Double vanities, soaking tubs, and floor-to-ceiling tile create a private sanctuary in every home.</p>
+      </div>
+      <div class="finish-card" data-reveal>
+        <div class="finish-card__icon" aria-hidden="true">🏙️</div>
+        <h3 class="finish-card__title">Private Balconies</h3>
+        <p class="finish-card__text">Step outside to your own private terrace with sweeping views of Piedmont Park or the Atlanta skyline.</p>
+      </div>
+      <div class="finish-card" data-reveal>
+        <div class="finish-card__icon" aria-hidden="true">📐</div>
+        <h3 class="finish-card__title">Soaring Ceilings</h3>
+        <p class="finish-card__text">Ten to twelve foot ceilings throughout create an airy, open atmosphere that elevates everyday living.</p>
+      </div>
+      <div class="finish-card" data-reveal>
+        <div class="finish-card__icon" aria-hidden="true">🔐</div>
+        <h3 class="finish-card__title">Smart Home Ready</h3>
+        <p class="finish-card__text">Pre-wired for smart home integration, offering convenience and security at your fingertips.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Unit Types -->
+<section class="unit-types" aria-labelledby="unit-types-heading">
+  <div class="container">
+    <div class="section__header" data-reveal>
+      <span class="section__eyebrow">Residence Collection</span>
+      <h2 class="section__title" id="unit-types-heading">Choose Your Ideal Residence</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="unit-types__tabs" role="tablist">
+      <button class="unit-tab active" data-fp-filter="all" role="tab" aria-selected="true">All Residences</button>
+      <button class="unit-tab" data-fp-filter="1bed" role="tab" aria-selected="false">1 Bedroom</button>
+      <button class="unit-tab" data-fp-filter="2bed" role="tab" aria-selected="false">2 Bedroom</button>
+      <button class="unit-tab" data-fp-filter="3bed" role="tab" aria-selected="false">3 Bedroom</button>
+    </div>
+    <div class="unit-types__grid">
+      <div class="unit-card" data-fp-type="1bed" data-reveal>
+        <div class="unit-card__img" role="img" aria-label="One bedroom residence">One Bedroom</div>
+        <div class="unit-card__body">
+          <p class="unit-card__type">1 Bedroom Collection</p>
+          <h3 class="unit-card__name">The Park Retreat</h3>
+          <div class="unit-card__specs">
+            <div class="unit-spec"><strong>989 sq ft</strong>Square Footage</div>
+            <div class="unit-spec"><strong>1 Bed / 1 Bath</strong>Configuration</div>
+          </div>
+          <ul class="unit-card__features" aria-label="Features">
+            <li>Floor-to-ceiling windows</li>
+            <li>Private balcony</li>
+            <li>Gourmet kitchen</li>
+            <li>Park or skyline views</li>
+          </ul>
+          <a href="availability.html" class="btn btn--outline-gold" style="font-size:0.72rem;padding:10px 20px;">Check Availability</a>
+        </div>
+      </div>
+      <div class="unit-card" data-fp-type="2bed" data-reveal>
+        <div class="unit-card__img" role="img" aria-label="Two bedroom residence">Two Bedroom</div>
+        <div class="unit-card__body">
+          <p class="unit-card__type">2 Bedroom Collection</p>
+          <h3 class="unit-card__name">The Skyline Suite</h3>
+          <div class="unit-card__specs">
+            <div class="unit-spec"><strong>1,329 sq ft</strong>Square Footage</div>
+            <div class="unit-spec"><strong>2 Bed / 2 Bath</strong>Configuration</div>
+          </div>
+          <ul class="unit-card__features" aria-label="Features">
+            <li>Corner unit available</li>
+            <li>Expanded balcony</li>
+            <li>Double vanity baths</li>
+            <li>Open-concept living</li>
+          </ul>
+          <a href="availability.html" class="btn btn--outline-gold" style="font-size:0.72rem;padding:10px 20px;">Check Availability</a>
+        </div>
+      </div>
+      <div class="unit-card" data-fp-type="3bed" data-reveal>
+        <div class="unit-card__img" role="img" aria-label="Three bedroom residence">Three Bedroom</div>
+        <div class="unit-card__body">
+          <p class="unit-card__type">3 Bedroom Collection</p>
+          <h3 class="unit-card__name">The Piedmont Estate</h3>
+          <div class="unit-card__specs">
+            <div class="unit-spec"><strong>1,887–2,900 sq ft</strong>Square Footage</div>
+            <div class="unit-spec"><strong>3 Bed / 2.5 Bath</strong>Configuration</div>
+          </div>
+          <ul class="unit-card__features" aria-label="Features">
+            <li>Park-facing panoramas</li>
+            <li>Wrap-around balcony</li>
+            <li>Formal dining room</li>
+            <li>Premium high floor</li>
+          </ul>
+          <a href="availability.html" class="btn btn--outline-gold" style="font-size:0.72rem;padding:10px 20px;">Check Availability</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:52px;">
+      <a href="floor-plans.html" class="btn btn--gold" style="margin-right:16px;">View Detailed Floor Plans</a>
+      <a href="schedule-tour.html" class="btn btn--outline-gold">Schedule a Private Showing</a>
+    </div>
+  </div>
+</section>
+
+<!-- Image Strip -->
+<section class="gallery-strip">
+  <div class="container">
+    <h2>Inside Luxe Midtown</h2>
+    <div class="strip-grid" aria-label="Photo gallery preview">
+      <div class="strip-item" role="img" aria-label="Living area">Living Area</div>
+      <div class="strip-item" role="img" aria-label="Kitchen">Kitchen</div>
+      <div class="strip-item" role="img" aria-label="Bedroom">Bedroom</div>
+      <div class="strip-item" role="img" aria-label="Balcony view">Balcony View</div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="gallery.html" class="btn btn--outline">View Full Gallery</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:80px 0;background:var(--white);text-align:center;">
+  <div class="container">
+    <span class="section__eyebrow" style="display:block;margin-bottom:14px;">Ready to See It in Person?</span>
+    <h2 class="section__title">Schedule Your Private Tour</h2>
+    <div class="divider divider--center"></div>
+    <p class="section__subtitle" style="margin:0 auto 36px;">Experience the residences firsthand with a personalized private showing from our team.</p>
+    <a href="schedule-tour.html" class="btn btn--gold">Book Private Showing</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand-name">Luxe Midtown</p>
+        <p class="footer__brand-sub">Atlanta, Georgia</p>
+        <p class="footer__desc">Boutique luxury condominiums steps from Piedmont Park in the heart of Midtown Atlanta.</p>
+        <address class="footer__address" style="font-style:normal;">222 12th St NE, Atlanta, GA 30309<br><a href="tel:+14045550100" style="color:var(--gold);">(404) 555-0100</a></address>
+      </div>
+      <div><p class="footer__col-title">Explore</p><ul class="footer__links"><li><a href="residences.html">Residences</a></li><li><a href="floor-plans.html">Floor Plans</a></li><li><a href="amenities.html">Amenities</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><p class="footer__col-title">Building</p><ul class="footer__links"><li><a href="neighborhood.html">Neighborhood</a></li><li><a href="availability.html">Availability</a></li><li><a href="schedule-tour.html">Schedule Tour</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="footer__col-title">Contact Us</p><ul class="footer__links"><li><a href="schedule-tour.html">Book a Showing</a></li><li><a href="contact.html">General Inquiries</a></li></ul><div style="margin-top:20px;"><a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:12px 22px;">Book Private Tour</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2025 Luxe Midtown Atlanta. All rights reserved.</p><div class="footer__bottom-links"><a href="#">Privacy</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floor Plans | Luxe Midtown Atlanta Condominiums</title>
+  <meta name="description" content="Browse Luxe Midtown's floor plans — 1, 2, and 3 bedroom configurations from 989 to 2,900 sq ft with balconies, park views, and premium finishes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .fp-filter-bar { background: var(--soft-gray); padding: 32px 0; position: sticky; top: 70px; z-index: 100; border-bottom: 1px solid var(--border); }
+    .fp-filter-inner { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .fp-filter-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-right: 8px; font-weight: 600; }
+    .fp-btn {
+      padding: 10px 28px; border: 1.5px solid var(--border); border-radius: 40px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; background: var(--white); color: var(--mid-gray); transition: var(--transition); font-family: var(--font-body);
+    }
+    .fp-btn.active, .fp-btn:hover { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
+    .fp-section { padding: 80px 0; }
+    .fp-section--alt { background: var(--soft-gray); }
+    .fp-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+    .fp-card { background: var(--white); border-radius: 2px; overflow: hidden; box-shadow: var(--shadow); transition: transform var(--transition), box-shadow var(--transition); }
+    .fp-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .fp-card__plan {
+      height: 260px; background: var(--soft-gray);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .fp-card__plan-inner {
+      width: 75%; height: 75%;
+      border: 2px solid #ccc;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; color: var(--mid-gray); letter-spacing: 0.1em;
+    }
+    .fp-card__badge {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--gold); color: var(--charcoal);
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 40px;
+    }
+    .fp-card__body { padding: 28px; }
+    .fp-card__type { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .fp-card__name { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 16px; }
+    .fp-card__specs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    .fp-spec-item { font-size: 0.8rem; }
+    .fp-spec-item strong { display: block; font-size: 1rem; font-family: var(--font-heading); color: var(--charcoal); }
+    .fp-spec-item span { color: var(--mid-gray); }
+    .fp-card__tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+    .fp-tag { background: var(--soft-gray); padding: 4px 12px; border-radius: 40px; font-size: 0.72rem; color: var(--mid-gray); }
+    .fp-section-header { margin-bottom: 48px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .fp-section-title { font-family: var(--font-heading); font-size: clamp(1.5rem,2.5vw,2rem); }
+    .fp-section-count { font-size: 0.78rem; color: var(--mid-gray); }
+    @media (max-width:900px) { .fp-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width:600px) { .fp-grid { grid-template-columns: 1fr; } .fp-filter-inner { justify-content: center; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><span class="nav__logo-main">Luxe Midtown</span><span class="nav__logo-sub">Atlanta, Georgia</span></a>
+    <ul class="nav__links" role="list">
+      <li><a href="residences.html">Residences</a></li>
+      <li><a href="floor-plans.html">Floor Plans</a></li>
+      <li><a href="amenities.html">Amenities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="neighborhood.html">Neighborhood</a></li>
+      <li><a href="availability.html">Availability</a></li>
+      <li><a href="schedule-tour.html" class="nav__cta">Book Tour</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile" aria-label="Mobile navigation">
+  <button class="nav__mobile-close">&times;</button>
+  <a href="index.html">Home</a><a href="residences.html">Residences</a><a href="floor-plans.html">Floor Plans</a><a href="amenities.html">Amenities</a><a href="gallery.html">Gallery</a><a href="neighborhood.html">Neighborhood</a><a href="availability.html">Availability</a><a href="contact.html">Contact</a><a href="schedule-tour.html" style="color:var(--gold)">Book a Tour</a>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero__bg" style="background:linear-gradient(145deg,#1a1a2e 0%,#16213e 100%);filter:none;"></div>
+  <div style="position:absolute;inset:0;background:rgba(26,26,26,0.7);z-index:1;"></div>
+  <div class="page-hero__content" style="padding-top:80px;">
+    <p class="page-hero__eyebrow">Luxe Midtown Atlanta</p>
+    <h1>Floor Plans</h1>
+  </div>
+</section>
+
+<!-- Filter Bar -->
+<div class="fp-filter-bar" role="search" aria-label="Filter floor plans">
+  <div class="container">
+    <div class="fp-filter-inner">
+      <span class="fp-filter-label">Filter By:</span>
+      <button class="fp-btn active" data-fp-filter="all">All Residences</button>
+      <button class="fp-btn" data-fp-filter="1bed">1 Bedroom</button>
+      <button class="fp-btn" data-fp-filter="2bed">2 Bedroom</button>
+      <button class="fp-btn" data-fp-filter="3bed">3 Bedroom</button>
+    </div>
+  </div>
+</div>
+
+<!-- 1 Bed Plans -->
+<section class="fp-section" aria-labelledby="1bed-heading">
+  <div class="container">
+    <div class="fp-section-header">
+      <div>
+        <span class="section__eyebrow">One Bedroom</span>
+        <h2 class="fp-section-title" id="1bed-heading">Intimate Urban Retreats</h2>
+      </div>
+      <span class="fp-section-count">989 – 1,150 sq ft</span>
+    </div>
+    <div class="fp-grid">
+      <div class="fp-card" data-fp-type="1bed" data-reveal>
+        <div class="fp-card__plan" role="img" aria-label="Residence A floor plan">
+          <div class="fp-card__plan-inner">Floor Plan A</div>
+          <span class="fp-card__badge">989 sq ft</span>
+        </div>
+        <div class="fp-card__body">
+          <p class="fp-card__type">1 Bed · 1 Bath</p>
+          <h3 class="fp-card__name">Residence A</h3>
+          <div class="fp-card__specs">
+            <div class="fp-spec-item"><strong>989</strong><span>Square Feet</span></div>
+            <div class="fp-spec-item"><strong>1 / 1</strong><span>Bed / Bath</span></div>
+            <div class="fp-spec-item"><strong>Yes</strong><span>Balcony</span></div>
+            <div class="fp-spec-item"><strong>Park</strong><span>Primary View</span></div>
+          </div>
+          <div class="fp-card__tags">
+            <span class="fp-tag">Floor-to-Ceiling Windows</span>
+            <span class="fp-tag">Open Kitchen</span>
+            <span class="fp-tag">Balcony</span>
+          </div>
+          <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 22px;width:100%;justify-content:center;">Request Floor Plan</a>
+        </div>
+      </div>
+      <div class="fp-card" data-fp-type="1bed" data-reveal>
+        <div class="fp-card__plan" role="img" aria-label="Residence B floor plan">
+          <div class="fp-card__plan-inner">Floor Plan B</div>
+          <span class="fp-card__badge">1,050 sq ft</span>
+        </div>
+        <div class="fp-card__body">
+          <p class="fp-card__type">1 Bed · 1.5 Bath</p>
+          <h3 class="fp-card__name">Residence B</h3>
+          <div class="fp-card__specs">
+            <div class="fp-spec-item"><strong>1,050</strong><span>Square Feet</span></div>
+            <div class="fp-spec-item"><strong>1 / 1.5</strong><span>Bed / Bath</span></div>
+            <div class="fp-spec-item"><strong>Yes</strong><span>Balcony</span></div>
+            <div class="fp-spec-item"><strong>Skyline</strong><span>Primary View</span></div>
+          </div>
+          <div class="fp-card__tags">
+            <span class="fp-tag">Den / Office</span>
+            <span class="fp-tag">Granite Kitchen</span>
+            <span class="fp-tag">Corner Unit</span>
+          </div>
+          <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 22px;width:100%;justify-content:center;">Request Floor Plan</a>
+        </div>
+      </div>
+      <div class="fp-card" data-fp-type="1bed" data-reveal>
+        <div class="fp-card__plan" role="img" aria-label="Residence C floor plan">
+          <div class="fp-card__plan-inner">Floor Plan C</div>
+          <span class="fp-card__badge">1,150 sq ft</span>
+        </div>
+        <div class="fp-card__body">
+          <p class="fp-card__type">1 Bed · 1 Bath</p>
+          <h3 class="fp-card__name">Residence C</h3>
+          <div class="fp-card__specs">
+            <div class="fp-spec-item"><strong>1,150</strong><span>Square Feet</span></div>
+            <div class="fp-spec-item"><strong>1 / 1</strong><span>Bed / Bath</span></div>
+            <div class="fp-spec-item"><strong>Yes</strong><span>Balcony</span></div>
+            <div class="fp-spec-item"><strong>Park</strong><span>Primary View</span></div>
+          </div>
+          <div class="fp-card__tags">
+            <span class="fp-tag">Expanded Living</span>
+            <span class="fp-tag">High Floor</span>
+            <span class="fp-tag">Balcony</span>
+          </div>
+          <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 22px;width:100%;justify-content:center;">Request Floor Plan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Bed Plans -->
+<section class="fp-section fp-section--alt" aria-labelledby="2bed-heading">
+  <div class="container">
+    <div class="fp-section-header">
+      <div>
+        <span class="section__eyebrow">Two Bedroom</span>
+        <h2 class="fp-section-title" id="2bed-heading">Expansive City Living</h2>
+      </div>
+      <span class="fp-section-count">1,329 – 1,650 sq ft</span>
+    </div>
+    <div class="fp-grid">
+      <div class="fp-card" data-fp-type="2bed" data-reveal>
+        <div class="fp-card__plan" role="img" aria-label="Residence D floor plan">
+          <div class="fp-card__plan-inner">Floor Plan D</div>
+          <span class="fp-card__badge">1,329 sq ft</span>
+        </div>
+        <div class="fp-card__body">
+          <p class="fp-card__type">2 Bed · 2 Bath</p>
+          <h3 class="fp-card__name">Residence D</h3>
+          <div class="fp-card__specs">
+            <div class="fp-spec-item"><strong>1,329</strong><span>Square Feet</span></div>
+            <div class="fp-spec-item"><strong>2 / 2</strong><span>Bed / Bath</span></div>
+            <div class="fp-spec-item"><strong>Yes</strong><span>Balcony</span></div>
+            <div class="fp-spec-item"><strong>Skyline</strong><span>Primary View</span></div>
+          </div>
+          <div class="fp-card__tags"><span class="fp-tag">Split Bedrooms</span><span class="fp-tag">Open Living</span><span class="fp-tag">Balcony</span></div>
+          <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 22px;width:100%;justify-content:center;">Request Floor Plan</a>
+        </div>
+      </div>
+      <div class="fp-card" data-fp-type="2bed" data-reveal>
+        <div class="fp-card__plan" role="img" aria-label="Residence E floor plan">
+          <div class="fp-card__plan-inner">Floor Plan E</div>
+          <span class="fp-card__badge">1,450 sq ft</span>
+        </div>
+        <div class="fp-card__body">
+          <p class="fp-card__type">2 Bed · 2 Bath</p>
+          <h3 class="fp-card__name">Residence E — Corner</h3>
+          <div class="fp-card__specs">
+            <div class="fp-spec-item"><strong>1,450</strong><span>Square Feet</span></div>
+            <div class="fp-spec-item"><strong>2 / 2</strong><span>Bed / Bath</span></div>
+            <div class="fp-spec-item"><strong>Yes</strong><span>Wrap Balcony</span></div>
+            <div class="fp-spec-item"><strong>Dual</strong><span>Park + Skyline</span></div>
+          </div>
+          <div class="fp-card__tags"><span class="fp-tag">Corner Unit</span><span class="fp-tag">Wrap Balcony</span><span class="fp-tag">Dual Views</span></div>
+          <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 22px;width:100%;justify-content:center;">Request Floor Plan</a>
+        </div>
+      </div>
+      <div class="fp-card" data-fp-type="2bed" data-reveal>
+        <div class="fp-card__plan" role="img" aria-label="Residence F floor plan">
+          <div class="fp-card__plan-inner">Floor Plan F</div>
+          <span class="fp-card__badge">1,650 sq ft</span>
+        </div>
+        <div class="fp-card__body">
+          <p class="fp-card__type">2 Bed · 2.5 Bath</p>
+          <h3 class="fp-card__name">Residence F — Park View</h3>
+          <div class="fp-card__specs">
+            <div class="fp-spec-item"><strong>1,650</strong><span>Square Feet</span></div>
+            <div class="fp-spec-item"><strong>2 / 2.5</strong><span>Bed / Bath</span></div>
+            <div class="fp-spec-item"><strong>Yes</strong><span>Balcony</span></div>
+            <div class="fp-spec-item"><strong>Park</strong><span>Primary View</span></div>
+          </div>
+          <div class="fp-card__tags"><span class="fp-tag">Formal Dining</span><span class="fp-tag">High Floor</span><span class="fp-tag">Park Views</span></div>
+          <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 22px;width:100%;justify-content:center;">Request Floor Plan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Bed Plans -->
+<section class="fp-section" aria-labelledby="3bed-heading">
+  <div class="container">
+    <div class="fp-section-header">
+      <div>
+        <span class="section__eyebrow">Three Bedroom</span>
+        <h2 class="fp-section-title" id="3bed-heading">Penthouse-Level Living</h2>
+      </div>
+      <span class="fp-section-count">1,887 – 2,900 sq ft</span>
+    </div>
+    <div class="fp-grid">
+      <div class="fp-card" data-fp-type="3bed" data-reveal>
+        <div class="fp-card__plan" role="img" aria-label="Residence G floor plan">
+          <div class="fp-card__plan-inner">Floor Plan G</div>
+          <span class="fp-card__badge">1,887 sq ft</span>
+        </div>
+        <div class="fp-card__body">
+          <p class="fp-card__type">3 Bed · 2.5 Bath</p>
+          <h3 class="fp-card__name">Residence G</h3>
+          <div class="fp-card__specs">
+            <div class="fp-spec-item"><strong>1,887</strong><span>Square Feet</span></div>
+            <div class="fp-spec-item"><strong>3 / 2.5</strong><span>Bed / Bath</span></div>
+            <div class="fp-spec-item"><strong>Yes</strong><span>Balcony</span></div>
+            <div class="fp-spec-item"><strong>Park</strong><span>Primary View</span></div>
+          </div>
+          <div class="fp-card__tags"><span class="fp-tag">Park Views</span><span class="fp-tag">Formal Dining</span><span class="fp-tag">3 Beds</span></div>
+          <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 22px;width:100%;justify-content:center;">Request Floor Plan</a>
+        </div>
+      </div>
+      <div class="fp-card" data-fp-type="3bed" data-reveal>
+        <div class="fp-card__plan" role="img" aria-label="Residence H floor plan">
+          <div class="fp-card__plan-inner">Floor Plan H</div>
+          <span class="fp-card__badge">2,400 sq ft</span>
+        </div>
+        <div class="fp-card__body">
+          <p class="fp-card__type">3 Bed · 3 Bath</p>
+          <h3 class="fp-card__name">Residence H — Corner Estate</h3>
+          <div class="fp-card__specs">
+            <div class="fp-spec-item"><strong>2,400</strong><span>Square Feet</span></div>
+            <div class="fp-spec-item"><strong>3 / 3</strong><span>Bed / Bath</span></div>
+            <div class="fp-spec-item"><strong>Yes</strong><span>Wrap Balcony</span></div>
+            <div class="fp-spec-item"><strong>Dual</strong><span>Park + Skyline</span></div>
+          </div>
+          <div class="fp-card__tags"><span class="fp-tag">Corner Estate</span><span class="fp-tag">Wrap Balcony</span><span class="fp-tag">High Floor</span></div>
+          <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 22px;width:100%;justify-content:center;">Request Floor Plan</a>
+        </div>
+      </div>
+      <div class="fp-card" data-fp-type="3bed" data-reveal>
+        <div class="fp-card__plan" role="img" aria-label="Residence I floor plan">
+          <div class="fp-card__plan-inner">Floor Plan I</div>
+          <span class="fp-card__badge">2,900 sq ft</span>
+        </div>
+        <div class="fp-card__body">
+          <p class="fp-card__type">3 Bed · 3.5 Bath</p>
+          <h3 class="fp-card__name">Residence I — Penthouse</h3>
+          <div class="fp-card__specs">
+            <div class="fp-spec-item"><strong>2,900</strong><span>Square Feet</span></div>
+            <div class="fp-spec-item"><strong>3 / 3.5</strong><span>Bed / Bath</span></div>
+            <div class="fp-spec-item"><strong>Yes</strong><span>Wrap Balcony</span></div>
+            <div class="fp-spec-item"><strong>360°</strong><span>Panoramic Views</span></div>
+          </div>
+          <div class="fp-card__tags"><span class="fp-tag">Penthouse Level</span><span class="fp-tag">360° Views</span><span class="fp-tag">Premium Finishes</span></div>
+          <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 22px;width:100%;justify-content:center;">Request Floor Plan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="gold-bar">
+  <p class="gold-bar__text">"Ready to find your perfect residence? Schedule a private tour today."</p>
+  <a href="schedule-tour.html" class="btn btn--dark">Schedule Private Showing</a>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><p class="footer__brand-name">Luxe Midtown</p><p class="footer__brand-sub">Atlanta, Georgia</p><p class="footer__desc">Boutique luxury condominiums steps from Piedmont Park in Midtown Atlanta.</p><address class="footer__address" style="font-style:normal;">222 12th St NE, Atlanta, GA 30309<br><a href="tel:+14045550100" style="color:var(--gold);">(404) 555-0100</a></address></div>
+      <div><p class="footer__col-title">Explore</p><ul class="footer__links"><li><a href="residences.html">Residences</a></li><li><a href="floor-plans.html">Floor Plans</a></li><li><a href="amenities.html">Amenities</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><p class="footer__col-title">Building</p><ul class="footer__links"><li><a href="neighborhood.html">Neighborhood</a></li><li><a href="availability.html">Availability</a></li><li><a href="schedule-tour.html">Schedule Tour</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="footer__col-title">Contact</p><ul class="footer__links"><li><a href="schedule-tour.html">Book a Showing</a></li><li><a href="contact.html">General Inquiries</a></li></ul><div style="margin-top:20px;"><a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:12px 22px;">Book Private Tour</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2025 Luxe Midtown Atlanta. All rights reserved.</p><div class="footer__bottom-links"><a href="#">Privacy</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

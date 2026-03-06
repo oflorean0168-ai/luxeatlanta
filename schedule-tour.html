@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule a Tour | Luxe Midtown Atlanta Luxury Condominiums</title>
+  <meta name="description" content="Schedule a private showing at Luxe Midtown Atlanta. Experience our luxury condominiums near Piedmont Park in person. Tours available 7 days a week." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .tour-layout { padding: 80px 0 100px; }
+    .tour-layout__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .tour-form-wrap { background: var(--white); padding: 52px 44px; border-radius: 2px; box-shadow: var(--shadow-lg); }
+    .tour-form-wrap h2 { font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 8px; }
+    .tour-form-wrap p { color: var(--mid-gray); font-size: 0.9rem; margin-bottom: 36px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-submit { margin-top: 8px; }
+    .form-submit .btn { width: 100%; justify-content: center; padding: 18px; font-size: 0.82rem; }
+    .form-note { font-size: 0.78rem; color: var(--mid-gray); text-align: center; margin-top: 12px; }
+    /* Tour sidebar */
+    .tour-sidebar { position: sticky; top: 110px; }
+    .tour-info-box { padding: 36px 32px; background: var(--charcoal); color: var(--white); border-radius: 2px; margin-bottom: 24px; }
+    .tour-info-box h3 { font-family: var(--font-heading); font-size: 1.2rem; color: var(--gold); margin-bottom: 20px; }
+    .tour-info-item { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+    .tour-info-item:last-child { margin-bottom: 0; }
+    .tour-info-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .tour-info-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 3px; }
+    .tour-info-value { font-size: 0.9rem; color: var(--white); }
+    .tour-why { padding: 32px; background: var(--soft-gray); border-radius: 2px; margin-bottom: 24px; }
+    .tour-why h3 { font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 16px; }
+    .tour-why-item { display: flex; gap: 10px; margin-bottom: 12px; font-size: 0.85rem; color: var(--mid-gray); align-items: flex-start; }
+    .tour-why-item::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .tour-testimonial { padding: 32px; background: var(--charcoal); border-radius: 2px; border-left: 3px solid var(--gold); }
+    .tour-testimonial__quote { font-family: var(--font-heading); font-size: 1rem; font-style: italic; color: var(--white); line-height: 1.6; margin-bottom: 16px; }
+    .tour-testimonial__author { font-size: 0.78rem; color: var(--gold); letter-spacing: 0.1em; }
+    @media (max-width:900px) {
+      .tour-layout__grid { grid-template-columns:1fr; }
+      .tour-sidebar { position:static; }
+      .tour-form-wrap { padding: 36px 28px; }
+      .form-row { grid-template-columns:1fr; }
+    }
+    @media (max-width:600px) { .tour-form-wrap { padding:28px 20px; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><span class="nav__logo-main">Luxe Midtown</span><span class="nav__logo-sub">Atlanta, Georgia</span></a>
+    <ul class="nav__links" role="list">
+      <li><a href="residences.html">Residences</a></li>
+      <li><a href="floor-plans.html">Floor Plans</a></li>
+      <li><a href="amenities.html">Amenities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="neighborhood.html">Neighborhood</a></li>
+      <li><a href="availability.html">Availability</a></li>
+      <li><a href="schedule-tour.html" class="nav__cta">Book Tour</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile" aria-label="Mobile navigation">
+  <button class="nav__mobile-close">&times;</button>
+  <a href="index.html">Home</a><a href="residences.html">Residences</a><a href="floor-plans.html">Floor Plans</a><a href="amenities.html">Amenities</a><a href="gallery.html">Gallery</a><a href="neighborhood.html">Neighborhood</a><a href="availability.html">Availability</a><a href="contact.html">Contact</a><a href="schedule-tour.html" style="color:var(--gold)">Book a Tour</a>
+</nav>
+
+<section class="page-hero" style="height:340px;">
+  <div class="page-hero__bg" style="background:linear-gradient(145deg,#2a1a0e 0%,#1a1a2e 100%);filter:none;"></div>
+  <div style="position:absolute;inset:0;background:rgba(26,26,26,0.72);z-index:1;"></div>
+  <div class="page-hero__content" style="padding-top:80px;">
+    <p class="page-hero__eyebrow">Luxe Midtown Atlanta</p>
+    <h1>Schedule a Private Showing</h1>
+  </div>
+</section>
+
+<section class="section section--gray">
+  <div class="container">
+    <div class="tour-layout__grid">
+
+      <!-- Form -->
+      <div class="tour-form-wrap" data-reveal>
+        <h2>Book Your Tour</h2>
+        <p>Complete the form below and our team will confirm your private showing within 24 hours.</p>
+        <form id="tour-form" novalidate aria-label="Tour scheduling form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tour-name">Full Name *</label>
+              <input type="text" id="tour-name" name="name" class="form-control" placeholder="Jane Smith" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="tour-email">Email Address *</label>
+              <input type="email" id="tour-email" name="email" class="form-control" placeholder="jane@email.com" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tour-phone">Phone Number *</label>
+              <input type="tel" id="tour-phone" name="phone" class="form-control" placeholder="(404) 555-0100" required autocomplete="tel" />
+            </div>
+            <div class="form-group">
+              <label for="tour-date">Preferred Tour Date *</label>
+              <input type="date" id="tour-date" name="date" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tour-time">Preferred Time</label>
+            <select id="tour-time" name="time" class="form-control">
+              <option value="">Select a time...</option>
+              <option value="9am">9:00 AM</option>
+              <option value="10am">10:00 AM</option>
+              <option value="11am">11:00 AM</option>
+              <option value="12pm">12:00 PM</option>
+              <option value="1pm">1:00 PM</option>
+              <option value="2pm">2:00 PM</option>
+              <option value="3pm">3:00 PM</option>
+              <option value="4pm">4:00 PM</option>
+              <option value="5pm">5:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tour-type">Residence Interest</label>
+            <select id="tour-type" name="unit-type" class="form-control">
+              <option value="">Select type...</option>
+              <option value="1bed">1 Bedroom</option>
+              <option value="2bed">2 Bedroom</option>
+              <option value="3bed">3 Bedroom</option>
+              <option value="any">Open to All</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tour-unit">Specific Unit of Interest</label>
+            <input type="text" id="tour-unit" name="unit" class="form-control" placeholder="e.g. Unit 1508 or leave blank" />
+          </div>
+          <div class="form-group">
+            <label for="tour-message">Additional Notes</label>
+            <textarea id="tour-message" name="message" class="form-control" placeholder="Let us know any specific requirements or questions about the residences..."></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn--gold">Schedule Private Showing</button>
+          </div>
+          <p class="form-note">By submitting, you agree to be contacted by our team. We respect your privacy and will never share your information.</p>
+        </form>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="tour-sidebar" data-reveal="right">
+        <div class="tour-info-box">
+          <h3>Tour Information</h3>
+          <div class="tour-info-item">
+            <span class="tour-info-icon" aria-hidden="true">📍</span>
+            <div>
+              <p class="tour-info-label">Location</p>
+              <p class="tour-info-value">222 12th St NE<br>Atlanta, GA 30309</p>
+            </div>
+          </div>
+          <div class="tour-info-item">
+            <span class="tour-info-icon" aria-hidden="true">📅</span>
+            <div>
+              <p class="tour-info-label">Tour Hours</p>
+              <p class="tour-info-value">Mon – Fri: 9am – 6pm<br>Sat – Sun: 10am – 5pm</p>
+            </div>
+          </div>
+          <div class="tour-info-item">
+            <span class="tour-info-icon" aria-hidden="true">📞</span>
+            <div>
+              <p class="tour-info-label">Call Direct</p>
+              <p class="tour-info-value"><a href="tel:+14045550100" style="color:var(--gold);">(404) 555-0100</a></p>
+            </div>
+          </div>
+          <div class="tour-info-item">
+            <span class="tour-info-icon" aria-hidden="true">✉️</span>
+            <div>
+              <p class="tour-info-label">Email</p>
+              <p class="tour-info-value"><a href="mailto:tours@luxemidtownatl.com" style="color:var(--gold);">tours@luxemidtownatl.com</a></p>
+            </div>
+          </div>
+          <div class="tour-info-item">
+            <span class="tour-info-icon" aria-hidden="true">⏱️</span>
+            <div>
+              <p class="tour-info-label">Response Time</p>
+              <p class="tour-info-value">Within 24 hours</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-why">
+          <h3>What to Expect</h3>
+          <div class="tour-why-item">A personalized tour with a dedicated sales agent</div>
+          <div class="tour-why-item">Access to currently available residences</div>
+          <div class="tour-why-item">Exclusive pricing and floor plan information</div>
+          <div class="tour-why-item">Neighborhood walkthrough if desired</div>
+          <div class="tour-why-item">No-pressure, informational experience</div>
+          <div class="tour-why-item">Complimentary refreshments during your visit</div>
+        </div>
+
+        <div class="tour-testimonial">
+          <p class="tour-testimonial__quote">"The tour experience was seamless. Our agent was knowledgeable and the residence exceeded every expectation we had."</p>
+          <p class="tour-testimonial__author">— Current Luxe Midtown Resident</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- Quick info strip -->
+<section style="background:var(--charcoal);padding:60px 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center;">
+      <div>
+        <div style="font-size:2rem;margin-bottom:12px;" aria-hidden="true">🏙️</div>
+        <h3 style="font-family:var(--font-heading);color:var(--white);font-size:1rem;margin-bottom:6px;">22-Story Luxury Tower</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);">117 boutique residences in the heart of Midtown</p>
+      </div>
+      <div>
+        <div style="font-size:2rem;margin-bottom:12px;" aria-hidden="true">🌳</div>
+        <h3 style="font-family:var(--font-heading);color:var(--white);font-size:1rem;margin-bottom:6px;">Steps from Piedmont Park</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);">Atlanta's premier 189-acre urban park</p>
+      </div>
+      <div>
+        <div style="font-size:2rem;margin-bottom:12px;" aria-hidden="true">🛎️</div>
+        <h3 style="font-family:var(--font-heading);color:var(--white);font-size:1rem;margin-bottom:6px;">24-Hour Concierge</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);">Full-service building with resort amenities</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><p class="footer__brand-name">Luxe Midtown</p><p class="footer__brand-sub">Atlanta, Georgia</p><p class="footer__desc">Boutique luxury condominiums steps from Piedmont Park.</p><address class="footer__address" style="font-style:normal;">222 12th St NE, Atlanta, GA 30309<br><a href="tel:+14045550100" style="color:var(--gold);">(404) 555-0100</a></address></div>
+      <div><p class="footer__col-title">Explore</p><ul class="footer__links"><li><a href="residences.html">Residences</a></li><li><a href="floor-plans.html">Floor Plans</a></li><li><a href="amenities.html">Amenities</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><p class="footer__col-title">Building</p><ul class="footer__links"><li><a href="neighborhood.html">Neighborhood</a></li><li><a href="availability.html">Availability</a></li><li><a href="schedule-tour.html">Schedule Tour</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="footer__col-title">Contact</p><ul class="footer__links"><li><a href="schedule-tour.html">Book a Showing</a></li><li><a href="contact.html">General Inquiries</a></li></ul><div style="margin-top:20px;"><a href="availability.html" class="btn btn--gold" style="font-size:0.72rem;padding:12px 22px;">View Availability</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2025 Luxe Midtown Atlanta. All rights reserved.</p><div class="footer__bottom-links"><a href="#">Privacy</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

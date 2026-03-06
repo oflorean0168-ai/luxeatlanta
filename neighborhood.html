@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neighborhood | Luxe Midtown Atlanta — Midtown's Most Walkable Address</title>
+  <meta name="description" content="Luxe Midtown sits at the center of Midtown Atlanta — steps from Piedmont Park, Colony Square, MARTA, BeltLine, High Museum of Art, and 200+ restaurants." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .nbhd-intro { padding: 90px 0; }
+    .nbhd-intro__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .nbhd-map {
+      height: 500px; border-radius: 2px; overflow: hidden;
+      background: linear-gradient(135deg, #0a2e0a 0%, #1a3a1a 60%, #0f3460 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4); gap: 12px; position: relative;
+    }
+    .nbhd-map__label {
+      font-family: var(--font-heading); font-size: 1rem; letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.25);
+    }
+    .nbhd-map__embed {
+      width: 100%; height: 100%; border: none; border-radius: 2px;
+    }
+    .nbhd-map__placeholder-icon { font-size: 2.5rem; }
+    .walkable-score {
+      background: var(--gold); padding: 10px 20px; border-radius: 4px;
+      color: var(--charcoal); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em;
+    }
+    /* Destinations */
+    .destinations { padding: 90px 0; background: var(--soft-gray); }
+    .dest-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .dest-card {
+      background: var(--white); padding: 32px 28px;
+      border-radius: 2px; display: flex; gap: 20px; align-items: flex-start;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .dest-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .dest-card__icon {
+      font-size: 2rem; width: 56px; height: 56px;
+      background: rgba(201,165,109,0.1); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .dest-card__cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+    .dest-card__name { font-family: var(--font-heading); font-size: 1.05rem; margin-bottom: 6px; }
+    .dest-card__dist { font-size: 0.8rem; color: var(--mid-gray); margin-bottom: 8px; }
+    .dest-card__desc { font-size: 0.82rem; color: var(--mid-gray); line-height: 1.65; }
+    /* Walk score bar */
+    .walk-section { padding: 80px 0; background: var(--charcoal); color: var(--white); }
+    .walk-section .section__eyebrow { color: var(--gold); }
+    .walk-section .divider { background: var(--gold); }
+    .scores-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-top: 52px; }
+    .score-card { text-align: center; padding: 40px 24px; border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; }
+    .score-circle {
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 3px solid var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0 auto 20px; position: relative;
+    }
+    .score-num { font-family: var(--font-heading); font-size: 2.2rem; color: var(--gold); line-height: 1; }
+    .score-out { font-size: 0.65rem; color: rgba(255,255,255,0.4); }
+    .score-label { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 8px; }
+    .score-title { font-family: var(--font-heading); font-size: 1.1rem; color: var(--white); }
+    /* Dining section */
+    .dining-section { padding: 90px 0; }
+    .dining-cats { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 48px; }
+    .dining-cat {
+      padding: 28px 20px; text-align: center;
+      border: 1px solid var(--border); border-radius: 2px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .dining-cat:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .dining-cat__icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .dining-cat__name { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 5px; }
+    .dining-cat__count { font-size: 0.78rem; color: var(--gold); }
+    @media (max-width:900px) {
+      .nbhd-intro__grid { grid-template-columns:1fr; }
+      .dest-grid { grid-template-columns:1fr; }
+      .scores-grid { grid-template-columns:1fr 1fr; }
+      .dining-cats { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:600px) {
+      .scores-grid { grid-template-columns:1fr; }
+      .dining-cats { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><span class="nav__logo-main">Luxe Midtown</span><span class="nav__logo-sub">Atlanta, Georgia</span></a>
+    <ul class="nav__links" role="list">
+      <li><a href="residences.html">Residences</a></li>
+      <li><a href="floor-plans.html">Floor Plans</a></li>
+      <li><a href="amenities.html">Amenities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="neighborhood.html">Neighborhood</a></li>
+      <li><a href="availability.html">Availability</a></li>
+      <li><a href="schedule-tour.html" class="nav__cta">Book Tour</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile" aria-label="Mobile navigation">
+  <button class="nav__mobile-close">&times;</button>
+  <a href="index.html">Home</a><a href="residences.html">Residences</a><a href="floor-plans.html">Floor Plans</a><a href="amenities.html">Amenities</a><a href="gallery.html">Gallery</a><a href="neighborhood.html">Neighborhood</a><a href="availability.html">Availability</a><a href="contact.html">Contact</a><a href="schedule-tour.html" style="color:var(--gold)">Book a Tour</a>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero__bg" style="background:linear-gradient(145deg,#0a2e0a 0%,#1a3060 100%);filter:none;"></div>
+  <div style="position:absolute;inset:0;background:rgba(26,26,26,0.68);z-index:1;"></div>
+  <div class="page-hero__content" style="padding-top:80px;">
+    <p class="page-hero__eyebrow">222 12th Street NE, Atlanta</p>
+    <h1>The Neighborhood</h1>
+  </div>
+</section>
+
+<!-- Intro + Map -->
+<section class="nbhd-intro">
+  <div class="container">
+    <div class="nbhd-intro__grid">
+      <div data-reveal="left">
+        <span class="section__eyebrow">Midtown Atlanta</span>
+        <h2 class="section__title">The Best of Midtown at Your Doorstep</h2>
+        <div class="divider"></div>
+        <p class="section__subtitle" style="margin-bottom:22px;">Luxe Midtown sits at the center of Atlanta's most vibrant and walkable neighborhood. Steps from Piedmont Park, surrounded by world-class dining, cultural institutions, and transit — it's urban living at its absolute finest.</p>
+        <p style="font-size:0.9rem;color:var(--mid-gray);line-height:1.8;margin-bottom:32px;">The 12th Street address places you precisely at the junction of Midtown's cultural energy and the natural serenity of Piedmont Park — an address that few buildings can claim, and none can match.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:28px;">
+          <span class="walkable-score">🚶 Walker's Paradise</span>
+          <span class="walkable-score">🚇 Excellent Transit</span>
+          <span class="walkable-score">🚲 Biker's Paradise</span>
+        </div>
+        <a href="schedule-tour.html" class="btn btn--gold">Schedule a Tour</a>
+      </div>
+      <div class="nbhd-map" data-reveal="right" role="img" aria-label="Map showing location of Luxe Midtown at 222 12th Street NE, Atlanta">
+        <!-- Replace src with live Google Maps embed URL for your client -->
+        <!--
+        <iframe
+          class="nbhd-map__embed"
+          loading="lazy"
+          src="https://www.google.com/maps/embed?pb=..."
+          allowfullscreen
+          title="Luxe Midtown location map"
+        ></iframe>
+        -->
+        <div class="nbhd-map__placeholder-icon" aria-hidden="true">📍</div>
+        <p class="nbhd-map__label">222 12th St NE<br>Atlanta, GA 30309</p>
+        <p style="font-size:0.72rem;color:rgba(255,255,255,0.2);margin-top:8px;letter-spacing:0.1em;">STEPS FROM PIEDMONT PARK</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Walk Scores -->
+<section class="walk-section" aria-labelledby="walkability-heading">
+  <div class="container">
+    <div class="section__header section__header--center" data-reveal>
+      <span class="section__eyebrow">Walkability</span>
+      <h2 class="section__title" id="walkability-heading">A Truly Walkable Life</h2>
+      <div class="divider divider--center"></div>
+      <p class="section__subtitle" style="color:rgba(255,255,255,0.65);margin:0 auto;">Midtown Atlanta consistently ranks among the most walkable urban neighborhoods in the Southeast.</p>
+    </div>
+    <div class="scores-grid">
+      <div class="score-card" data-reveal>
+        <div class="score-circle" aria-label="Walk score 94 out of 100">
+          <span class="score-num">94</span>
+          <span class="score-out">/100</span>
+        </div>
+        <p class="score-label">Walk Score</p>
+        <p class="score-title">Walker's Paradise</p>
+      </div>
+      <div class="score-card" data-reveal>
+        <div class="score-circle" aria-label="Transit score 72 out of 100">
+          <span class="score-num">72</span>
+          <span class="score-out">/100</span>
+        </div>
+        <p class="score-label">Transit Score</p>
+        <p class="score-title">Excellent Transit</p>
+      </div>
+      <div class="score-card" data-reveal>
+        <div class="score-circle" aria-label="Bike score 82 out of 100">
+          <span class="score-num">82</span>
+          <span class="score-out">/100</span>
+        </div>
+        <p class="score-label">Bike Score</p>
+        <p class="score-title">Very Bikeable</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Destinations -->
+<section class="destinations" aria-labelledby="dest-heading">
+  <div class="container">
+    <div class="section__header section__header--center" data-reveal>
+      <span class="section__eyebrow">Nearby Destinations</span>
+      <h2 class="section__title" id="dest-heading">Everything Within Reach</h2>
+      <div class="divider divider--center"></div>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card" data-reveal>
+        <div class="dest-card__icon" aria-hidden="true">🌳</div>
+        <div>
+          <p class="dest-card__cat">Parks &amp; Recreation</p>
+          <h3 class="dest-card__name">Piedmont Park</h3>
+          <p class="dest-card__dist">Steps Away — 2 min walk</p>
+          <p class="dest-card__desc">Atlanta's premier 189-acre urban park featuring walking trails, tennis courts, the Atlanta Botanical Garden, and regular community events year-round.</p>
+        </div>
+      </div>
+      <div class="dest-card" data-reveal>
+        <div class="dest-card__icon" aria-hidden="true">🛍️</div>
+        <div>
+          <p class="dest-card__cat">Shopping &amp; Dining</p>
+          <h3 class="dest-card__name">Colony Square Atlanta</h3>
+          <p class="dest-card__dist">5 min walk</p>
+          <p class="dest-card__desc">Midtown's premier mixed-use development featuring premier dining, entertainment, boutique retail, and office space in an iconic urban setting.</p>
+        </div>
+      </div>
+      <div class="dest-card" data-reveal>
+        <div class="dest-card__icon" aria-hidden="true">🚇</div>
+        <div>
+          <p class="dest-card__cat">Transportation</p>
+          <h3 class="dest-card__name">MARTA Midtown Station</h3>
+          <p class="dest-card__dist">8 min walk</p>
+          <p class="dest-card__desc">Direct MARTA rail access connecting you to Hartsfield-Jackson Airport, Downtown Atlanta, Buckhead, and beyond with no car required.</p>
+        </div>
+      </div>
+      <div class="dest-card" data-reveal>
+        <div class="dest-card__icon" aria-hidden="true">🚴</div>
+        <div>
+          <p class="dest-card__cat">Recreation</p>
+          <h3 class="dest-card__name">Atlanta BeltLine</h3>
+          <p class="dest-card__dist">10 min walk</p>
+          <p class="dest-card__desc">Atlanta's transformative 22-mile loop of trails, parks, and transit connecting 45 neighborhoods and featuring public art throughout.</p>
+        </div>
+      </div>
+      <div class="dest-card" data-reveal>
+        <div class="dest-card__icon" aria-hidden="true">🎨</div>
+        <div>
+          <p class="dest-card__cat">Arts &amp; Culture</p>
+          <h3 class="dest-card__name">High Museum of Art</h3>
+          <p class="dest-card__dist">10 min walk</p>
+          <p class="dest-card__desc">The leading art museum in the Southeast, featuring a world-class permanent collection and rotating international exhibitions throughout the year.</p>
+        </div>
+      </div>
+      <div class="dest-card" data-reveal>
+        <div class="dest-card__icon" aria-hidden="true">🎭</div>
+        <div>
+          <p class="dest-card__cat">Entertainment</p>
+          <h3 class="dest-card__name">Fox Theatre</h3>
+          <p class="dest-card__dist">12 min walk</p>
+          <p class="dest-card__desc">Atlanta's iconic 4,665-seat historic theatre hosting Broadway productions, concerts, and major performances in a breathtaking setting.</p>
+        </div>
+      </div>
+      <div class="dest-card" data-reveal>
+        <div class="dest-card__icon" aria-hidden="true">🌿</div>
+        <div>
+          <p class="dest-card__cat">Nature &amp; Gardens</p>
+          <h3 class="dest-card__name">Atlanta Botanical Garden</h3>
+          <p class="dest-card__dist">4 min walk</p>
+          <p class="dest-card__desc">30 acres of stunning botanical displays adjoining Piedmont Park, including the Canopy Walk, tropical orchid conservatory, and seasonal festivals.</p>
+        </div>
+      </div>
+      <div class="dest-card" data-reveal>
+        <div class="dest-card__icon" aria-hidden="true">🍸</div>
+        <div>
+          <p class="dest-card__cat">Nightlife &amp; Dining</p>
+          <h3 class="dest-card__name">Midtown Mile &amp; 10th Street</h3>
+          <p class="dest-card__dist">2–5 min walk</p>
+          <p class="dest-card__desc">200+ restaurants, wine bars, cocktail lounges, coffee shops, and entertainment venues concentrated within walking distance of your front door.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dining -->
+<section class="dining-section" aria-labelledby="dining-heading">
+  <div class="container">
+    <div class="section__header section__header--center" data-reveal>
+      <span class="section__eyebrow">Dining &amp; Lifestyle</span>
+      <h2 class="section__title" id="dining-heading">Atlanta's Best Table Is Just Outside</h2>
+      <div class="divider divider--center"></div>
+      <p class="section__subtitle" style="margin:0 auto;">Over 200 restaurants, cafés, and bars within walking distance spanning every cuisine and atmosphere imaginable.</p>
+    </div>
+    <div class="dining-cats">
+      <div class="dining-cat" data-reveal>
+        <div class="dining-cat__icon" aria-hidden="true">🍣</div>
+        <p class="dining-cat__name">Japanese &amp; Sushi</p>
+        <p class="dining-cat__count">12+ options</p>
+      </div>
+      <div class="dining-cat" data-reveal>
+        <div class="dining-cat__icon" aria-hidden="true">🍕</div>
+        <p class="dining-cat__name">Italian &amp; Pizza</p>
+        <p class="dining-cat__count">15+ options</p>
+      </div>
+      <div class="dining-cat" data-reveal>
+        <div class="dining-cat__icon" aria-hidden="true">🥩</div>
+        <p class="dining-cat__name">Steakhouses</p>
+        <p class="dining-cat__count">8+ options</p>
+      </div>
+      <div class="dining-cat" data-reveal>
+        <div class="dining-cat__icon" aria-hidden="true">☕</div>
+        <p class="dining-cat__name">Coffee &amp; Brunch</p>
+        <p class="dining-cat__count">20+ options</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-bar">
+  <p class="gold-bar__text">"Discover why 222 12th Street is the most sought-after address in Midtown Atlanta."</p>
+  <a href="schedule-tour.html" class="btn btn--dark">Schedule Your Private Tour</a>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><p class="footer__brand-name">Luxe Midtown</p><p class="footer__brand-sub">Atlanta, Georgia</p><p class="footer__desc">Boutique luxury condominiums steps from Piedmont Park.</p><address class="footer__address" style="font-style:normal;">222 12th St NE, Atlanta, GA 30309<br><a href="tel:+14045550100" style="color:var(--gold);">(404) 555-0100</a></address></div>
+      <div><p class="footer__col-title">Explore</p><ul class="footer__links"><li><a href="residences.html">Residences</a></li><li><a href="floor-plans.html">Floor Plans</a></li><li><a href="amenities.html">Amenities</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><p class="footer__col-title">Building</p><ul class="footer__links"><li><a href="neighborhood.html">Neighborhood</a></li><li><a href="availability.html">Availability</a></li><li><a href="schedule-tour.html">Schedule Tour</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="footer__col-title">Contact</p><ul class="footer__links"><li><a href="schedule-tour.html">Book a Showing</a></li><li><a href="contact.html">General Inquiries</a></li></ul><div style="margin-top:20px;"><a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:12px 22px;">Book Private Tour</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2025 Luxe Midtown Atlanta. All rights reserved.</p><div class="footer__bottom-links"><a href="#">Privacy</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

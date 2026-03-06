@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Availability &amp; Pricing | Luxe Midtown Atlanta Condominiums</title>
+  <meta name="description" content="View currently available residences at Luxe Midtown Atlanta. 1–3 bedroom condos from $445,000. Midtown Atlanta luxury living near Piedmont Park." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .av-header { background: var(--soft-gray); padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .av-header__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .av-header__left h2 { font-family: var(--font-heading); font-size: 1.4rem; }
+    .av-header__left p { font-size: 0.85rem; color: var(--mid-gray); margin-top: 4px; }
+    .av-filter { display: flex; gap: 10px; flex-wrap: wrap; }
+    .av-btn {
+      padding: 9px 22px; border: 1.5px solid var(--border); border-radius: 40px;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; background: var(--white); color: var(--mid-gray); transition: var(--transition);
+      font-family: var(--font-body);
+    }
+    .av-btn.active, .av-btn:hover { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
+    .listings { padding: 60px 0 90px; }
+    .listings__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+    .listing-card {
+      background: var(--white); border-radius: 2px; overflow: hidden;
+      box-shadow: var(--shadow); transition: transform var(--transition), box-shadow var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .listing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .listing-card__img {
+      height: 210px; position: relative; overflow: hidden;
+    }
+    .listing-card__img-inner {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; transition: transform 0.4s ease;
+    }
+    .listing-card:hover .listing-card__img-inner { transform: scale(1.04); }
+    .listing-card__status {
+      position: absolute; top: 14px; left: 14px;
+      padding: 4px 12px; border-radius: 40px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .status--available { background: #2d7a2d; color: var(--white); }
+    .status--pending { background: #c9a56d; color: var(--charcoal); }
+    .status--new { background: var(--charcoal); color: var(--gold); border: 1px solid var(--gold); }
+    .listing-card__floor {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(26,26,26,0.8); color: var(--white);
+      padding: 4px 10px; border-radius: 40px; font-size: 0.65rem; letter-spacing: 0.08em;
+    }
+    .listing-card__body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .listing-card__unit { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .listing-card__name { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 12px; }
+    .listing-card__specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .ls { font-size: 0.8rem; }
+    .ls strong { display: block; font-size: 0.95rem; color: var(--charcoal); }
+    .ls span { color: var(--mid-gray); }
+    .listing-card__features { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .lf-tag { background: var(--soft-gray); padding: 3px 10px; border-radius: 40px; font-size: 0.7rem; color: var(--mid-gray); }
+    .listing-card__price {
+      font-family: var(--font-heading); font-size: 1.6rem;
+      color: var(--charcoal); margin-bottom: 16px; margin-top: auto;
+    }
+    .listing-card__price span { font-size: 0.9rem; font-family: var(--font-body); color: var(--mid-gray); }
+    .listing-card__actions { display: flex; gap: 10px; }
+    /* Pricing summary */
+    .pricing-summary { background: var(--charcoal); color: var(--white); padding: 70px 0; }
+    .pricing-summary .section__eyebrow { color: var(--gold); }
+    .pricing-summary .divider { background: var(--gold); }
+    .ps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+    .ps-card { padding: 36px 28px; border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; }
+    .ps-card:hover { border-color: var(--gold); }
+    .ps-card__type { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .ps-card__range { font-family: var(--font-heading); font-size: 1.6rem; color: var(--white); margin-bottom: 8px; }
+    .ps-card__sqft { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 16px; }
+    .ps-card__detail { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+    /* Img placeholders */
+    .li-ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.12); font-family:var(--font-heading); font-size:0.85rem; }
+    .li-bg-1 { background:linear-gradient(135deg,#1a1a2e 0%,#2d2d2d 100%); }
+    .li-bg-2 { background:linear-gradient(135deg,#16213e 0%,#1a3060 100%); }
+    .li-bg-3 { background:linear-gradient(135deg,#1a2e1a 0%,#2d3a2d 100%); }
+    .li-bg-4 { background:linear-gradient(135deg,#2e1a1a 0%,#3d2a2a 100%); }
+    .li-bg-5 { background:linear-gradient(135deg,#2e2e1a 0%,#3d3a2a 100%); }
+    .li-bg-6 { background:linear-gradient(135deg,#1a2e2e 0%,#2a3d3d 100%); }
+    @media (max-width:1000px) { .listings__grid { grid-template-columns:1fr 1fr; } .ps-grid { grid-template-columns:1fr; } }
+    @media (max-width:640px) { .listings__grid { grid-template-columns:1fr; } .av-header__inner { flex-direction:column; align-items:flex-start; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><span class="nav__logo-main">Luxe Midtown</span><span class="nav__logo-sub">Atlanta, Georgia</span></a>
+    <ul class="nav__links" role="list">
+      <li><a href="residences.html">Residences</a></li>
+      <li><a href="floor-plans.html">Floor Plans</a></li>
+      <li><a href="amenities.html">Amenities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="neighborhood.html">Neighborhood</a></li>
+      <li><a href="availability.html">Availability</a></li>
+      <li><a href="schedule-tour.html" class="nav__cta">Book Tour</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile" aria-label="Mobile navigation">
+  <button class="nav__mobile-close">&times;</button>
+  <a href="index.html">Home</a><a href="residences.html">Residences</a><a href="floor-plans.html">Floor Plans</a><a href="amenities.html">Amenities</a><a href="gallery.html">Gallery</a><a href="neighborhood.html">Neighborhood</a><a href="availability.html">Availability</a><a href="contact.html">Contact</a><a href="schedule-tour.html" style="color:var(--gold)">Book a Tour</a>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero__bg" style="background:linear-gradient(145deg,#1a1a2e 0%,#0f3460 100%);filter:none;"></div>
+  <div style="position:absolute;inset:0;background:rgba(26,26,26,0.72);z-index:1;"></div>
+  <div class="page-hero__content" style="padding-top:80px;">
+    <p class="page-hero__eyebrow">Luxe Midtown Atlanta</p>
+    <h1>Available Residences</h1>
+  </div>
+</section>
+
+<!-- Filter header -->
+<div class="av-header" role="search" aria-label="Filter available listings">
+  <div class="container">
+    <div class="av-header__inner">
+      <div class="av-header__left">
+        <h2>Current Availability</h2>
+        <p>Showing available residences — contact us for off-market opportunities</p>
+      </div>
+      <div class="av-filter">
+        <button class="av-btn active" data-av-filter="all">All</button>
+        <button class="av-btn" data-av-filter="1bed">1 Bedroom</button>
+        <button class="av-btn" data-av-filter="2bed">2 Bedroom</button>
+        <button class="av-btn" data-av-filter="3bed">3 Bedroom</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Listings -->
+<section class="listings" aria-labelledby="listings-heading">
+  <div class="container">
+    <h2 id="listings-heading" class="visually-hidden">Available Units</h2>
+    <div class="listings__grid">
+
+      <!-- Unit 1508 -->
+      <article class="listing-card" data-av-type="2bed" data-reveal>
+        <div class="listing-card__img">
+          <div class="li-ph li-bg-1" role="img" aria-label="Unit 1508 interior view">Unit 1508</div>
+          <span class="listing-card__status status--available">Available</span>
+          <span class="listing-card__floor">Floor 15</span>
+        </div>
+        <div class="listing-card__body">
+          <p class="listing-card__unit">Unit 1508</p>
+          <h3 class="listing-card__name">Skyline Residence</h3>
+          <div class="listing-card__specs">
+            <div class="ls"><strong>2 Bed / 2 Bath</strong><span>Configuration</span></div>
+            <div class="ls"><strong>1,329 sq ft</strong><span>Interior</span></div>
+            <div class="ls"><strong>15th Floor</strong><span>Level</span></div>
+            <div class="ls"><strong>Skyline</strong><span>Primary View</span></div>
+          </div>
+          <div class="listing-card__features">
+            <span class="lf-tag">Balcony</span>
+            <span class="lf-tag">Open Kitchen</span>
+            <span class="lf-tag">City Views</span>
+          </div>
+          <p class="listing-card__price">$605,000 <span>List Price</span></p>
+          <div class="listing-card__actions">
+            <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 18px;flex:1;justify-content:center;">Schedule Tour</a>
+            <a href="contact.html" class="btn btn--outline-gold" style="font-size:0.72rem;padding:10px 18px;">Inquire</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 2104 -->
+      <article class="listing-card" data-av-type="1bed" data-reveal>
+        <div class="listing-card__img">
+          <div class="li-ph li-bg-2" role="img" aria-label="Unit 2104 interior view">Unit 2104</div>
+          <span class="listing-card__status status--new">New Listing</span>
+          <span class="listing-card__floor">Floor 21</span>
+        </div>
+        <div class="listing-card__body">
+          <p class="listing-card__unit">Unit 2104</p>
+          <h3 class="listing-card__name">Park View Retreat</h3>
+          <div class="listing-card__specs">
+            <div class="ls"><strong>1 Bed / 1 Bath</strong><span>Configuration</span></div>
+            <div class="ls"><strong>989 sq ft</strong><span>Interior</span></div>
+            <div class="ls"><strong>21st Floor</strong><span>Level</span></div>
+            <div class="ls"><strong>Park + Skyline</strong><span>Primary View</span></div>
+          </div>
+          <div class="listing-card__features">
+            <span class="lf-tag">Balcony</span>
+            <span class="lf-tag">High Floor</span>
+            <span class="lf-tag">Park Views</span>
+          </div>
+          <p class="listing-card__price">$445,000 <span>List Price</span></p>
+          <div class="listing-card__actions">
+            <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 18px;flex:1;justify-content:center;">Schedule Tour</a>
+            <a href="contact.html" class="btn btn--outline-gold" style="font-size:0.72rem;padding:10px 18px;">Inquire</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 1204 -->
+      <article class="listing-card" data-av-type="2bed" data-reveal>
+        <div class="listing-card__img">
+          <div class="li-ph li-bg-3" role="img" aria-label="Unit 1204 interior view">Unit 1204</div>
+          <span class="listing-card__status status--available">Available</span>
+          <span class="listing-card__floor">Floor 12</span>
+        </div>
+        <div class="listing-card__body">
+          <p class="listing-card__unit">Unit 1204</p>
+          <h3 class="listing-card__name">Corner Skyline Suite</h3>
+          <div class="listing-card__specs">
+            <div class="ls"><strong>2 Bed / 2 Bath</strong><span>Configuration</span></div>
+            <div class="ls"><strong>1,450 sq ft</strong><span>Interior</span></div>
+            <div class="ls"><strong>12th Floor</strong><span>Level</span></div>
+            <div class="ls"><strong>Dual Views</strong><span>Park + City</span></div>
+          </div>
+          <div class="listing-card__features">
+            <span class="lf-tag">Corner Unit</span>
+            <span class="lf-tag">Wrap Balcony</span>
+            <span class="lf-tag">Dual Views</span>
+          </div>
+          <p class="listing-card__price">$649,000 <span>List Price</span></p>
+          <div class="listing-card__actions">
+            <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 18px;flex:1;justify-content:center;">Schedule Tour</a>
+            <a href="contact.html" class="btn btn--outline-gold" style="font-size:0.72rem;padding:10px 18px;">Inquire</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 1801 -->
+      <article class="listing-card" data-av-type="3bed" data-reveal>
+        <div class="listing-card__img">
+          <div class="li-ph li-bg-4" role="img" aria-label="Unit 1801 interior view">Unit 1801</div>
+          <span class="listing-card__status status--available">Available</span>
+          <span class="listing-card__floor">Floor 18</span>
+        </div>
+        <div class="listing-card__body">
+          <p class="listing-card__unit">Unit 1801</p>
+          <h3 class="listing-card__name">The Piedmont Estate</h3>
+          <div class="listing-card__specs">
+            <div class="ls"><strong>3 Bed / 2.5 Bath</strong><span>Configuration</span></div>
+            <div class="ls"><strong>1,887 sq ft</strong><span>Interior</span></div>
+            <div class="ls"><strong>18th Floor</strong><span>Level</span></div>
+            <div class="ls"><strong>Park Views</strong><span>Primary View</span></div>
+          </div>
+          <div class="listing-card__features">
+            <span class="lf-tag">Park Views</span>
+            <span class="lf-tag">Formal Dining</span>
+            <span class="lf-tag">3 Beds</span>
+          </div>
+          <p class="listing-card__price">$785,000 <span>List Price</span></p>
+          <div class="listing-card__actions">
+            <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 18px;flex:1;justify-content:center;">Schedule Tour</a>
+            <a href="contact.html" class="btn btn--outline-gold" style="font-size:0.72rem;padding:10px 18px;">Inquire</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 0802 -->
+      <article class="listing-card" data-av-type="1bed" data-reveal>
+        <div class="listing-card__img">
+          <div class="li-ph li-bg-5" role="img" aria-label="Unit 0802 interior view">Unit 0802</div>
+          <span class="listing-card__status status--pending">Under Contract</span>
+          <span class="listing-card__floor">Floor 8</span>
+        </div>
+        <div class="listing-card__body">
+          <p class="listing-card__unit">Unit 0802</p>
+          <h3 class="listing-card__name">Urban Studio Residence</h3>
+          <div class="listing-card__specs">
+            <div class="ls"><strong>1 Bed / 1 Bath</strong><span>Configuration</span></div>
+            <div class="ls"><strong>1,050 sq ft</strong><span>Interior</span></div>
+            <div class="ls"><strong>8th Floor</strong><span>Level</span></div>
+            <div class="ls"><strong>Skyline</strong><span>Primary View</span></div>
+          </div>
+          <div class="listing-card__features">
+            <span class="lf-tag">Balcony</span>
+            <span class="lf-tag">Den/Office</span>
+          </div>
+          <p class="listing-card__price">$489,000 <span>List Price</span></p>
+          <div class="listing-card__actions">
+            <a href="contact.html" class="btn btn--dark" style="font-size:0.72rem;padding:10px 18px;flex:1;justify-content:center;">Join Waitlist</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 2001 -->
+      <article class="listing-card" data-av-type="3bed" data-reveal>
+        <div class="listing-card__img">
+          <div class="li-ph li-bg-6" role="img" aria-label="Unit 2001 interior view">Unit 2001</div>
+          <span class="listing-card__status status--new">New Listing</span>
+          <span class="listing-card__floor">Floor 20</span>
+        </div>
+        <div class="listing-card__body">
+          <p class="listing-card__unit">Unit 2001</p>
+          <h3 class="listing-card__name">The Corner Estate</h3>
+          <div class="listing-card__specs">
+            <div class="ls"><strong>3 Bed / 3 Bath</strong><span>Configuration</span></div>
+            <div class="ls"><strong>2,400 sq ft</strong><span>Interior</span></div>
+            <div class="ls"><strong>20th Floor</strong><span>Level</span></div>
+            <div class="ls"><strong>360° Views</strong><span>Primary View</span></div>
+          </div>
+          <div class="listing-card__features">
+            <span class="lf-tag">Corner Unit</span>
+            <span class="lf-tag">360° Views</span>
+            <span class="lf-tag">High Floor</span>
+          </div>
+          <p class="listing-card__price">$1,095,000 <span>List Price</span></p>
+          <div class="listing-card__actions">
+            <a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:10px 18px;flex:1;justify-content:center;">Schedule Tour</a>
+            <a href="contact.html" class="btn btn--outline-gold" style="font-size:0.72rem;padding:10px 18px;">Inquire</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Disclaimer -->
+    <p style="margin-top:40px;font-size:0.78rem;color:var(--mid-gray);text-align:center;max-width:700px;margin-left:auto;margin-right:auto;line-height:1.7;">
+      * Pricing and availability subject to change without notice. Contact our sales team for the most current listing information. Additional off-market opportunities may be available.
+    </p>
+  </div>
+</section>
+
+<!-- Pricing Summary -->
+<section class="pricing-summary" aria-labelledby="pricing-heading">
+  <div class="container">
+    <div class="section__header section__header--center" data-reveal>
+      <span class="section__eyebrow">Pricing Guide</span>
+      <h2 class="section__title" id="pricing-heading">Luxe Midtown Pricing Overview</h2>
+      <div class="divider divider--center"></div>
+    </div>
+    <div class="ps-grid">
+      <div class="ps-card" data-reveal>
+        <p class="ps-card__type">1 Bedroom</p>
+        <p class="ps-card__range">$400K – $520K</p>
+        <p class="ps-card__sqft">989 – 1,150 sq ft</p>
+        <p class="ps-card__detail">Intimate residences perfect for urban professionals and investors. Floor-to-ceiling windows, private balcony, gourmet kitchen.</p>
+      </div>
+      <div class="ps-card" data-reveal>
+        <p class="ps-card__type">2 Bedroom</p>
+        <p class="ps-card__range">$560K – $720K</p>
+        <p class="ps-card__sqft">1,329 – 1,650 sq ft</p>
+        <p class="ps-card__detail">Spacious residences for couples and families. Split bedroom configurations, expanded balconies, and dual views on corner units.</p>
+      </div>
+      <div class="ps-card" data-reveal>
+        <p class="ps-card__type">3 Bedroom</p>
+        <p class="ps-card__range">$750K – $1.2M+</p>
+        <p class="ps-card__sqft">1,887 – 2,900 sq ft</p>
+        <p class="ps-card__detail">Estate-level residences with panoramic park and skyline views. Formal dining rooms, wrap-around balconies, premium high floors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-bar">
+  <p class="gold-bar__text">"Don't see what you're looking for? Contact us for off-market opportunities."</p>
+  <a href="contact.html" class="btn btn--dark" style="margin-right:12px;">Contact Our Team</a>
+  <a href="schedule-tour.html" class="btn btn--outline-gold">Schedule a Tour</a>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><p class="footer__brand-name">Luxe Midtown</p><p class="footer__brand-sub">Atlanta, Georgia</p><p class="footer__desc">Boutique luxury condominiums steps from Piedmont Park.</p><address class="footer__address" style="font-style:normal;">222 12th St NE, Atlanta, GA 30309<br><a href="tel:+14045550100" style="color:var(--gold);">(404) 555-0100</a></address></div>
+      <div><p class="footer__col-title">Explore</p><ul class="footer__links"><li><a href="residences.html">Residences</a></li><li><a href="floor-plans.html">Floor Plans</a></li><li><a href="amenities.html">Amenities</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><p class="footer__col-title">Building</p><ul class="footer__links"><li><a href="neighborhood.html">Neighborhood</a></li><li><a href="availability.html">Availability</a></li><li><a href="schedule-tour.html">Schedule Tour</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="footer__col-title">Contact</p><ul class="footer__links"><li><a href="schedule-tour.html">Book a Showing</a></li><li><a href="contact.html">General Inquiries</a></li></ul><div style="margin-top:20px;"><a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:12px 22px;">Book Private Tour</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2025 Luxe Midtown Atlanta. All rights reserved.</p><div class="footer__bottom-links"><a href="#">Privacy</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Luxe Midtown Atlanta Luxury Condominiums</title>
+  <meta name="description" content="Explore Luxe Midtown's stunning gallery — exterior architecture, luxury interiors, resort amenities, panoramic views, and Midtown neighborhood photos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .gallery-filter { background: var(--charcoal); padding: 0; position: sticky; top: 70px; z-index: 100; }
+    .gallery-filter__inner { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+    .gallery-filter__inner::-webkit-scrollbar { display: none; }
+    .gf-btn {
+      padding: 18px 32px; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+      font-weight: 600; color: rgba(255,255,255,0.5); border-bottom: 2px solid transparent;
+      cursor: pointer; background: none; border-top: none; border-left: none; border-right: none;
+      white-space: nowrap; font-family: var(--font-body); transition: var(--transition);
+    }
+    .gf-btn.active, .gf-btn:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .gallery-section { padding: 70px 0; }
+    .gallery-section--alt { background: var(--soft-gray); }
+    .gallery-section h2 {
+      font-family: var(--font-heading); font-size: clamp(1.5rem,2.5vw,2rem);
+      margin-bottom: 36px; display: flex; align-items: center; gap: 14px;
+    }
+    .gallery-section h2::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .gallery-masonry { columns: 3; gap: 16px; }
+    .gallery-item {
+      break-inside: avoid; margin-bottom: 16px; position: relative; overflow: hidden;
+      border-radius: 2px; cursor: zoom-in;
+    }
+    .gallery-item__img {
+      width: 100%; display: block; border-radius: 2px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d2d2d 100%);
+      transition: transform 0.4s ease;
+    }
+    .gallery-item__img.tall { height: 380px; }
+    .gallery-item__img.wide { height: 240px; }
+    .gallery-item__img.sq { height: 280px; }
+    .gallery-item:hover .gallery-item__img { transform: scale(1.03); }
+    .gallery-item__label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(26,26,26,0.8), transparent);
+      padding: 32px 18px 14px;
+      color: var(--white); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .gallery-item:hover .gallery-item__label { opacity: 1; }
+    .gallery-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .gallery-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .gallery-grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .gallery-item-std { position: relative; overflow: hidden; border-radius: 2px; cursor: zoom-in; }
+    .gallery-item-std__img { width:100%; display:block; object-fit:cover; transition: transform 0.4s ease; border-radius:2px; }
+    .gallery-item-std:hover .gallery-item-std__img { transform: scale(1.04); }
+    .gallery-item-std__label {
+      position:absolute; bottom:0; left:0; right:0;
+      background:linear-gradient(to top,rgba(26,26,26,0.8),transparent);
+      padding:28px 14px 12px; color:var(--white); font-size:0.75rem;
+      letter-spacing:0.1em; text-transform:uppercase; opacity:0; transition:opacity 0.3s ease;
+    }
+    .gallery-item-std:hover .gallery-item-std__label { opacity:1; }
+    .gallery-hero-item { grid-column: span 2; }
+    /* Colored placeholder boxes */
+    .ph { display:block; width:100%; }
+    .ph--ext1 { background:linear-gradient(135deg,#1a1a2e 0%,#2d4060 100%); }
+    .ph--ext2 { background:linear-gradient(135deg,#16213e 0%,#1a3060 100%); }
+    .ph--int1 { background:linear-gradient(135deg,#2d2020 0%,#3d2a15 100%); }
+    .ph--int2 { background:linear-gradient(135deg,#1a1510 0%,#2d2218 100%); }
+    .ph--int3 { background:linear-gradient(135deg,#2a1a0e 0%,#3a2816 100%); }
+    .ph--pool { background:linear-gradient(135deg,#0a1a2e 0%,#0f3060 100%); }
+    .ph--gym  { background:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 100%); }
+    .ph--club { background:linear-gradient(135deg,#1a1000 0%,#2d1e00 100%); }
+    .ph--view1{ background:linear-gradient(135deg,#0f2040 0%,#1a3060 100%); }
+    .ph--view2{ background:linear-gradient(135deg,#182040 0%,#0f1830 100%); }
+    .ph--nbhd1{ background:linear-gradient(135deg,#0a2e0a 0%,#1a3a1a 100%); }
+    .ph--nbhd2{ background:linear-gradient(135deg,#1a2e0a 0%,#2a3a1a 100%); }
+    @media (max-width:900px) {
+      .gallery-masonry { columns:2; }
+      .gallery-grid-3,.gallery-grid-4 { grid-template-columns:1fr 1fr; }
+      .gallery-hero-item { grid-column: span 1; }
+    }
+    @media (max-width:600px) {
+      .gallery-masonry { columns:1; }
+      .gallery-grid-2,.gallery-grid-3,.gallery-grid-4 { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><span class="nav__logo-main">Luxe Midtown</span><span class="nav__logo-sub">Atlanta, Georgia</span></a>
+    <ul class="nav__links" role="list">
+      <li><a href="residences.html">Residences</a></li>
+      <li><a href="floor-plans.html">Floor Plans</a></li>
+      <li><a href="amenities.html">Amenities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="neighborhood.html">Neighborhood</a></li>
+      <li><a href="availability.html">Availability</a></li>
+      <li><a href="schedule-tour.html" class="nav__cta">Book Tour</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile" aria-label="Mobile navigation">
+  <button class="nav__mobile-close">&times;</button>
+  <a href="index.html">Home</a><a href="residences.html">Residences</a><a href="floor-plans.html">Floor Plans</a><a href="amenities.html">Amenities</a><a href="gallery.html">Gallery</a><a href="neighborhood.html">Neighborhood</a><a href="availability.html">Availability</a><a href="contact.html">Contact</a><a href="schedule-tour.html" style="color:var(--gold)">Book a Tour</a>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero__bg" style="background:linear-gradient(145deg,#1a1a2e 0%,#2d2d2d 100%);filter:none;"></div>
+  <div style="position:absolute;inset:0;background:rgba(26,26,26,0.7);z-index:1;"></div>
+  <div class="page-hero__content" style="padding-top:80px;">
+    <p class="page-hero__eyebrow">Luxe Midtown Atlanta</p>
+    <h1>Photo Gallery</h1>
+  </div>
+</section>
+
+<!-- Filter -->
+<nav class="gallery-filter" aria-label="Gallery filters">
+  <div class="gallery-filter__inner container" style="padding-left:40px;padding-right:40px;">
+    <button class="gf-btn active" data-filter="all">All Photos</button>
+    <button class="gf-btn" data-filter="exterior">Exterior</button>
+    <button class="gf-btn" data-filter="residences">Residences</button>
+    <button class="gf-btn" data-filter="amenities">Amenities</button>
+    <button class="gf-btn" data-filter="views">Views</button>
+    <button class="gf-btn" data-filter="neighborhood">Neighborhood</button>
+  </div>
+</nav>
+
+<!-- Exterior -->
+<section class="gallery-section" aria-labelledby="exterior-heading">
+  <div class="container">
+    <h2 id="exterior-heading"><span class="section__eyebrow" style="display:inline;font-size:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;font-family:inherit;">Exterior</span></h2>
+    <div class="gallery-grid-3">
+      <div class="gallery-item-std gallery-hero-item" data-category="exterior">
+        <div class="ph ph--ext1 gallery-item-std__img" style="height:380px;" role="img" aria-label="Luxe Midtown building exterior facade"></div>
+        <div class="gallery-item-std__label">22-Story Tower Facade</div>
+      </div>
+      <div class="gallery-item-std" data-category="exterior">
+        <div class="ph ph--ext2 gallery-item-std__img" style="height:380px;" role="img" aria-label="Building entrance lobby"></div>
+        <div class="gallery-item-std__label">Grand Lobby Entrance</div>
+      </div>
+      <div class="gallery-item-std" data-category="exterior" style="grid-column:span 2;">
+        <div class="ph ph--ext1 gallery-item-std__img" style="height:280px;" role="img" aria-label="Aerial drone view of building and Piedmont Park"></div>
+        <div class="gallery-item-std__label">Aerial — Building &amp; Piedmont Park</div>
+      </div>
+      <div class="gallery-item-std" data-category="exterior">
+        <div class="ph ph--ext2 gallery-item-std__img" style="height:280px;" role="img" aria-label="Building at twilight"></div>
+        <div class="gallery-item-std__label">Twilight Exterior</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Residences -->
+<section class="gallery-section gallery-section--alt" aria-labelledby="res-gallery-heading">
+  <div class="container">
+    <h2 id="res-gallery-heading">Residences</h2>
+    <div class="gallery-masonry" role="list" aria-label="Residence interior photos">
+      <div class="gallery-item" data-category="residences" role="listitem">
+        <div class="ph ph--int1 gallery-item__img tall" role="img" aria-label="Gourmet kitchen with quartz countertops"></div>
+        <div class="gallery-item__label">Gourmet Kitchen</div>
+      </div>
+      <div class="gallery-item" data-category="residences" role="listitem">
+        <div class="ph ph--int2 gallery-item__img sq" role="img" aria-label="Open-plan living room with park view"></div>
+        <div class="gallery-item__label">Open Living Room</div>
+      </div>
+      <div class="gallery-item" data-category="residences" role="listitem">
+        <div class="ph ph--int3 gallery-item__img wide" role="img" aria-label="Master bedroom suite"></div>
+        <div class="gallery-item__label">Master Bedroom Suite</div>
+      </div>
+      <div class="gallery-item" data-category="residences" role="listitem">
+        <div class="ph ph--int1 gallery-item__img sq" role="img" aria-label="Spa-style master bathroom"></div>
+        <div class="gallery-item__label">Spa Bathroom</div>
+      </div>
+      <div class="gallery-item" data-category="residences" role="listitem">
+        <div class="ph ph--int2 gallery-item__img tall" role="img" aria-label="Private balcony with skyline view"></div>
+        <div class="gallery-item__label">Private Balcony</div>
+      </div>
+      <div class="gallery-item" data-category="residences" role="listitem">
+        <div class="ph ph--int3 gallery-item__img wide" role="img" aria-label="Dining area with floor-to-ceiling windows"></div>
+        <div class="gallery-item__label">Dining Area</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Amenities -->
+<section class="gallery-section" aria-labelledby="amen-gallery-heading">
+  <div class="container">
+    <h2 id="amen-gallery-heading">Amenities</h2>
+    <div class="gallery-grid-3">
+      <div class="gallery-item-std" data-category="amenities">
+        <div class="ph ph--pool gallery-item-std__img" style="height:300px;" role="img" aria-label="Resort-style pool deck"></div>
+        <div class="gallery-item-std__label">Resort Pool Deck</div>
+      </div>
+      <div class="gallery-item-std" data-category="amenities">
+        <div class="ph ph--gym gallery-item-std__img" style="height:300px;" role="img" aria-label="Fitness center equipment"></div>
+        <div class="gallery-item-std__label">Fitness Center</div>
+      </div>
+      <div class="gallery-item-std" data-category="amenities">
+        <div class="ph ph--club gallery-item-std__img" style="height:300px;" role="img" aria-label="Resident club room lounge"></div>
+        <div class="gallery-item-std__label">Resident Club Room</div>
+      </div>
+      <div class="gallery-item-std gallery-hero-item" data-category="amenities">
+        <div class="ph ph--pool gallery-item-std__img" style="height:260px;" role="img" aria-label="Outdoor kitchen and grilling area"></div>
+        <div class="gallery-item-std__label">Outdoor Kitchen</div>
+      </div>
+      <div class="gallery-item-std" data-category="amenities">
+        <div class="ph ph--gym gallery-item-std__img" style="height:260px;" role="img" aria-label="Sauna facilities"></div>
+        <div class="gallery-item-std__label">Sauna &amp; Wellness</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Views -->
+<section class="gallery-section gallery-section--alt" aria-labelledby="views-gallery-heading">
+  <div class="container">
+    <h2 id="views-gallery-heading">Views</h2>
+    <div class="gallery-grid-2">
+      <div class="gallery-item-std" data-category="views">
+        <div class="ph ph--view1 gallery-item-std__img" style="height:400px;" role="img" aria-label="Piedmont Park panoramic view from high floor"></div>
+        <div class="gallery-item-std__label">Piedmont Park View</div>
+      </div>
+      <div class="gallery-item-std" data-category="views">
+        <div class="ph ph--view2 gallery-item-std__img" style="height:400px;" role="img" aria-label="Atlanta skyline view at sunset"></div>
+        <div class="gallery-item-std__label">Atlanta Skyline Sunset</div>
+      </div>
+      <div class="gallery-item-std" data-category="views">
+        <div class="ph ph--view1 gallery-item-std__img" style="height:280px;" role="img" aria-label="Night city lights from balcony"></div>
+        <div class="gallery-item-std__label">City Lights at Night</div>
+      </div>
+      <div class="gallery-item-std" data-category="views">
+        <div class="ph ph--view2 gallery-item-std__img" style="height:280px;" role="img" aria-label="Morning sunrise over Midtown Atlanta"></div>
+        <div class="gallery-item-std__label">Morning Sunrise</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Neighborhood -->
+<section class="gallery-section" aria-labelledby="nbhd-gallery-heading">
+  <div class="container">
+    <h2 id="nbhd-gallery-heading">Neighborhood</h2>
+    <div class="gallery-grid-4">
+      <div class="gallery-item-std" data-category="neighborhood">
+        <div class="ph ph--nbhd1 gallery-item-std__img" style="height:240px;" role="img" aria-label="Piedmont Park path"></div>
+        <div class="gallery-item-std__label">Piedmont Park</div>
+      </div>
+      <div class="gallery-item-std" data-category="neighborhood">
+        <div class="ph ph--nbhd2 gallery-item-std__img" style="height:240px;" role="img" aria-label="Colony Square Atlanta"></div>
+        <div class="gallery-item-std__label">Colony Square</div>
+      </div>
+      <div class="gallery-item-std" data-category="neighborhood">
+        <div class="ph ph--nbhd1 gallery-item-std__img" style="height:240px;" role="img" aria-label="Atlanta BeltLine"></div>
+        <div class="gallery-item-std__label">Atlanta BeltLine</div>
+      </div>
+      <div class="gallery-item-std" data-category="neighborhood">
+        <div class="ph ph--nbhd2 gallery-item-std__img" style="height:240px;" role="img" aria-label="High Museum of Art"></div>
+        <div class="gallery-item-std__label">High Museum of Art</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-bar">
+  <p class="gold-bar__text">"See it in person — nothing compares to experiencing Luxe Midtown yourself."</p>
+  <a href="schedule-tour.html" class="btn btn--dark">Schedule a Private Tour</a>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><p class="footer__brand-name">Luxe Midtown</p><p class="footer__brand-sub">Atlanta, Georgia</p><p class="footer__desc">Boutique luxury condominiums steps from Piedmont Park.</p><address class="footer__address" style="font-style:normal;">222 12th St NE, Atlanta, GA 30309<br><a href="tel:+14045550100" style="color:var(--gold);">(404) 555-0100</a></address></div>
+      <div><p class="footer__col-title">Explore</p><ul class="footer__links"><li><a href="residences.html">Residences</a></li><li><a href="floor-plans.html">Floor Plans</a></li><li><a href="amenities.html">Amenities</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><p class="footer__col-title">Building</p><ul class="footer__links"><li><a href="neighborhood.html">Neighborhood</a></li><li><a href="availability.html">Availability</a></li><li><a href="schedule-tour.html">Schedule Tour</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="footer__col-title">Contact</p><ul class="footer__links"><li><a href="schedule-tour.html">Book a Showing</a></li><li><a href="contact.html">General Inquiries</a></li></ul><div style="margin-top:20px;"><a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:12px 22px;">Book Private Tour</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2025 Luxe Midtown Atlanta. All rights reserved.</p><div class="footer__bottom-links"><a href="#">Privacy</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

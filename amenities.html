@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amenities | Luxe Midtown Atlanta — Luxury Condo Amenities</title>
+  <meta name="description" content="Luxe Midtown's world-class amenities include 24-hour concierge, resort pool with Piedmont Park views, fitness center, sauna, club room, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .amenity-feature { padding: 100px 0; }
+    .amenity-feature--alt { background: var(--soft-gray); }
+    .amenity-feature--dark { background: var(--charcoal); color: var(--white); }
+    .amenity-feature--dark .section__eyebrow { color: var(--gold); }
+    .amenity-feature--dark .section__subtitle { color: rgba(255,255,255,0.65); }
+    .amenity-feature--dark .divider { background: var(--gold); }
+    .af-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .af-grid--reverse { direction: rtl; }
+    .af-grid--reverse > * { direction: ltr; }
+    .af-img {
+      height: 480px; border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.12); font-family: var(--font-heading); font-size: 1.1rem; letter-spacing: 0.1em;
+    }
+    .af-img--pool { background: linear-gradient(145deg, #0f3460 0%, #1a4a7a 100%); }
+    .af-img--gym { background: linear-gradient(145deg, #1a1a2e 0%, #2d2d2d 100%); }
+    .af-img--club { background: linear-gradient(145deg, #2a1a0e 0%, #3d2a15 100%); }
+    .af-img--outdoor { background: linear-gradient(145deg, #0a2e0a 0%, #1a3a1a 100%); }
+    .af-list { margin: 28px 0; }
+    .af-list li {
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem; display: flex; gap: 12px; align-items: flex-start;
+    }
+    .af-list--light li { border-bottom-color: var(--border); }
+    .af-list li::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+    .amenities-full { padding: 90px 0; background: var(--white); }
+    .amenities-full__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+    .afull-item {
+      padding: 32px 26px; border: 1px solid var(--border); border-radius: 2px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .afull-item:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+    .afull-icon { font-size: 2rem; margin-bottom: 14px; }
+    .afull-title { font-family: var(--font-heading); font-size: 1.05rem; margin-bottom: 8px; }
+    .afull-text { font-size: 0.85rem; color: var(--mid-gray); line-height: 1.7; }
+    @media (max-width:900px) {
+      .af-grid, .af-grid--reverse { grid-template-columns:1fr; direction:ltr; }
+      .amenities-full__grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:600px) { .amenities-full__grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><span class="nav__logo-main">Luxe Midtown</span><span class="nav__logo-sub">Atlanta, Georgia</span></a>
+    <ul class="nav__links" role="list">
+      <li><a href="residences.html">Residences</a></li>
+      <li><a href="floor-plans.html">Floor Plans</a></li>
+      <li><a href="amenities.html">Amenities</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="neighborhood.html">Neighborhood</a></li>
+      <li><a href="availability.html">Availability</a></li>
+      <li><a href="schedule-tour.html" class="nav__cta">Book Tour</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile" aria-label="Mobile navigation">
+  <button class="nav__mobile-close">&times;</button>
+  <a href="index.html">Home</a><a href="residences.html">Residences</a><a href="floor-plans.html">Floor Plans</a><a href="amenities.html">Amenities</a><a href="gallery.html">Gallery</a><a href="neighborhood.html">Neighborhood</a><a href="availability.html">Availability</a><a href="contact.html">Contact</a><a href="schedule-tour.html" style="color:var(--gold)">Book a Tour</a>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero__bg" style="background:linear-gradient(145deg,#0f3460 0%,#1a1a2e 100%);filter:none;"></div>
+  <div style="position:absolute;inset:0;background:rgba(26,26,26,0.65);z-index:1;"></div>
+  <div class="page-hero__content" style="padding-top:80px;">
+    <p class="page-hero__eyebrow">Luxe Midtown Atlanta</p>
+    <h1>Building Amenities</h1>
+  </div>
+</section>
+
+<!-- Intro -->
+<section style="padding:80px 0;text-align:center;background:var(--soft-gray);">
+  <div class="container">
+    <span class="section__eyebrow">Everyday Luxury</span>
+    <h2 class="section__title">Amenities Designed for the Discerning Resident</h2>
+    <div class="divider divider--center"></div>
+    <p class="section__subtitle" style="margin:0 auto;">At Luxe Midtown, every amenity is curated to elevate your daily experience — from the moment you step into the lobby to your evening on the pool deck overlooking Piedmont Park.</p>
+  </div>
+</section>
+
+<!-- Pool -->
+<section class="amenity-feature" aria-labelledby="pool-heading">
+  <div class="container">
+    <div class="af-grid">
+      <div class="af-img af-img--pool" data-reveal="left" role="img" aria-label="Resort-style pool deck">Resort-Style Pool</div>
+      <div data-reveal="right">
+        <span class="section__eyebrow">Outdoor Living</span>
+        <h2 class="section__title" id="pool-heading">Resort-Style Pool Deck</h2>
+        <div class="divider"></div>
+        <p class="section__subtitle">The crown jewel of Luxe Midtown's amenity offering — a stunning pool deck that frames panoramic views of Piedmont Park and the Atlanta skyline. Designed for relaxation and entertaining, the pool deck is your private resort in the sky.</p>
+        <ul class="af-list af-list--light" aria-label="Pool amenities">
+          <li>Resort-style lap pool with city and park views</li>
+          <li>Sun deck with premium lounge seating</li>
+          <li>Outdoor kitchen and grilling stations</li>
+          <li>Ambient lighting for evening gatherings</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fitness -->
+<section class="amenity-feature amenity-feature--dark" aria-labelledby="fitness-heading">
+  <div class="container">
+    <div class="af-grid af-grid--reverse">
+      <div class="af-img af-img--gym" data-reveal="left" role="img" aria-label="Fitness center and wellness facilities">Fitness Center</div>
+      <div data-reveal="right">
+        <span class="section__eyebrow">Wellness</span>
+        <h2 class="section__title" id="fitness-heading">Fitness &amp; Wellness Center</h2>
+        <div class="divider"></div>
+        <p class="section__subtitle" style="color:rgba(255,255,255,0.65);">A fully equipped fitness center designed to support every aspect of your wellness routine, without leaving the building.</p>
+        <ul class="af-list" aria-label="Fitness amenities">
+          <li>Cardio equipment with entertainment screens</li>
+          <li>Free weights and strength training</li>
+          <li>Sauna and steam facilities</li>
+          <li>Private locker rooms with premium fixtures</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Club Room -->
+<section class="amenity-feature amenity-feature--alt" aria-labelledby="club-heading">
+  <div class="container">
+    <div class="af-grid">
+      <div class="af-img af-img--club" data-reveal="left" role="img" aria-label="Resident club room interior">Resident Club Room</div>
+      <div data-reveal="right">
+        <span class="section__eyebrow">Social Spaces</span>
+        <h2 class="section__title" id="club-heading">Resident Club Room &amp; Business Center</h2>
+        <div class="divider"></div>
+        <p class="section__subtitle">Whether hosting an intimate dinner party or conducting a virtual meeting, Luxe Midtown's social and professional spaces are designed to accommodate your every need.</p>
+        <ul class="af-list af-list--light" aria-label="Club and business amenities">
+          <li>Elegant resident lounge for private gatherings</li>
+          <li>Chef's kitchen for catered events</li>
+          <li>Business center with private meeting rooms</li>
+          <li>High-speed fiber internet throughout</li>
+          <li>Guest suite available for visiting friends and family</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Outdoor / Pet -->
+<section class="amenity-feature" aria-labelledby="outdoor-heading">
+  <div class="container">
+    <div class="af-grid af-grid--reverse">
+      <div class="af-img af-img--outdoor" data-reveal="left" role="img" aria-label="Outdoor kitchen and pet walk area">Outdoor Spaces</div>
+      <div data-reveal="right">
+        <span class="section__eyebrow">Outdoor Life</span>
+        <h2 class="section__title" id="outdoor-heading">Outdoor Kitchen &amp; Pet-Friendly Spaces</h2>
+        <div class="divider"></div>
+        <p class="section__subtitle">Embrace the outdoors without leaving home. Luxe Midtown offers dedicated outdoor entertaining and pet-friendly amenities that make building living truly complete.</p>
+        <ul class="af-list af-list--light" aria-label="Outdoor amenities">
+          <li>Outdoor kitchen with grilling stations</li>
+          <li>Al fresco dining terrace</li>
+          <li>Dedicated dog walk deck and pet area</li>
+          <li>Pet-friendly building policy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- All Amenities Grid -->
+<section class="amenities-full" aria-labelledby="all-amenities-heading">
+  <div class="container">
+    <div class="section__header section__header--center" data-reveal>
+      <span class="section__eyebrow">Complete Amenity List</span>
+      <h2 class="section__title" id="all-amenities-heading">Everything You Need, Under One Roof</h2>
+      <div class="divider divider--center"></div>
+    </div>
+    <div class="amenities-full__grid">
+      <div class="afull-item" data-reveal><div class="afull-icon" aria-hidden="true">🛎️</div><h3 class="afull-title">24-Hour Concierge</h3><p class="afull-text">Around-the-clock personalized service for residents and guests.</p></div>
+      <div class="afull-item" data-reveal><div class="afull-icon" aria-hidden="true">🏊</div><h3 class="afull-title">Resort Pool</h3><p class="afull-text">Outdoor pool deck with Piedmont Park and skyline views.</p></div>
+      <div class="afull-item" data-reveal><div class="afull-icon" aria-hidden="true">💪</div><h3 class="afull-title">Fitness Center</h3><p class="afull-text">State-of-the-art equipment for cardio and strength training.</p></div>
+      <div class="afull-item" data-reveal><div class="afull-icon" aria-hidden="true">🧖</div><h3 class="afull-title">Sauna</h3><p class="afull-text">Private sauna and steam facilities for total relaxation.</p></div>
+      <div class="afull-item" data-reveal><div class="afull-icon" aria-hidden="true">🥂</div><h3 class="afull-title">Club Room</h3><p class="afull-text">Elegant lounge for private gatherings and social events.</p></div>
+      <div class="afull-item" data-reveal><div class="afull-icon" aria-hidden="true">💼</div><h3 class="afull-title">Business Center</h3><p class="afull-text">Professional workspaces with high-speed fiber internet.</p></div>
+      <div class="afull-item" data-reveal><div class="afull-icon" aria-hidden="true">🍖</div><h3 class="afull-title">Outdoor Kitchen</h3><p class="afull-text">Grilling stations and al fresco dining terrace.</p></div>
+      <div class="afull-item" data-reveal><div class="afull-icon" aria-hidden="true">🐾</div><h3 class="afull-title">Dog Walk Area</h3><p class="afull-text">Dedicated pet space — Luxe Midtown is proudly pet-friendly.</p></div>
+      <div class="afull-item" data-reveal><div class="afull-icon" aria-hidden="true">🏨</div><h3 class="afull-title">Guest Suite</h3><p class="afull-text">On-site suite available for visiting friends and family.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-bar">
+  <p class="gold-bar__text">"Experience the amenities in person — schedule your private tour today."</p>
+  <a href="schedule-tour.html" class="btn btn--dark">Book a Private Tour</a>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><p class="footer__brand-name">Luxe Midtown</p><p class="footer__brand-sub">Atlanta, Georgia</p><p class="footer__desc">Boutique luxury condominiums steps from Piedmont Park.</p><address class="footer__address" style="font-style:normal;">222 12th St NE, Atlanta, GA 30309<br><a href="tel:+14045550100" style="color:var(--gold);">(404) 555-0100</a></address></div>
+      <div><p class="footer__col-title">Explore</p><ul class="footer__links"><li><a href="residences.html">Residences</a></li><li><a href="floor-plans.html">Floor Plans</a></li><li><a href="amenities.html">Amenities</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><p class="footer__col-title">Building</p><ul class="footer__links"><li><a href="neighborhood.html">Neighborhood</a></li><li><a href="availability.html">Availability</a></li><li><a href="schedule-tour.html">Schedule Tour</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><p class="footer__col-title">Contact</p><ul class="footer__links"><li><a href="schedule-tour.html">Book a Showing</a></li><li><a href="contact.html">General Inquiries</a></li></ul><div style="margin-top:20px;"><a href="schedule-tour.html" class="btn btn--gold" style="font-size:0.72rem;padding:12px 22px;">Book Private Tour</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2025 Luxe Midtown Atlanta. All rights reserved.</p><div class="footer__bottom-links"><a href="#">Privacy</a><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
